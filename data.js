@@ -56,7 +56,7 @@ var CAFES = [
       {"src":"photos/01_mega24_1.jpg","cap":"창가 좌석과 안내문"},
       {"src":"photos/01_mega24_2.jpg","cap":"좌석 공간"}
     ],
-    plan: {"src":"photos/plan_01_mega24.jpg","cap":"스터디존·집중실·스터디룸(6인) 배치. 보라색은 키오스크 화면에서 사용 중으로 표시된 좌석"}
+    plan: {"src":"photos/plan_01_mega24.png","orig":"photos/orig_01_mega24.jpg","cap":"현장 키오스크 좌석도를 보고 다시 그린 개략도(축척 없음)"}
   },
   {
     no: 2,
@@ -97,7 +97,7 @@ var CAFES = [
       {"src":"photos/02_around_2.jpg","cap":"방음 패널 좌석 공간"},
       {"src":"photos/02_around_3.jpg","cap":"안마의자"}
     ],
-    plan: {"src":"photos/plan_02_around.jpg","cap":"고정석·스터디존·스터디룸·노트북존/휴게실 배치 (키오스크 좌석 현황 화면)"}
+    plan: {"src":"photos/plan_02_around.png","orig":"photos/orig_02_around.jpg","cap":"현장 키오스크 좌석도를 보고 다시 그린 개략도(축척 없음)"}
   },
   {
     no: 3,
@@ -137,7 +137,7 @@ var CAFES = [
       {"src":"photos/03_goyo101_2.jpg","cap":"충전기·문구 비치대"},
       {"src":"photos/03_goyo101_3.jpg","cap":"스터디룸"}
     ],
-    plan: {"src":"photos/plan_03_goyo101.jpg","cap":"열람실 A·B, 스터디룸, 휴게실, 프린트 입장권 위치 (키오스크 좌석배치도)"}
+    plan: {"src":"photos/plan_03_goyo101.png","orig":"photos/orig_03_goyo101.jpg","cap":"현장 키오스크 좌석도를 보고 다시 그린 개략도(축척 없음)"}
   },
   {
     no: 4,
@@ -175,7 +175,7 @@ var CAFES = [
       {"src":"photos/04_olla_1.jpg","cap":"음료·휴게 코너"},
       {"src":"photos/04_olla_2.jpg","cap":"플러스존·프리존 안내"}
     ],
-    plan: {"src":"photos/plan_04_olla.jpg","cap":"고정석, 일반석, 2인룸·6인룸, 화장실, 휴게실 위치 (키오스크 좌석 화면)"}
+    plan: {"src":"photos/plan_04_olla.png","orig":"photos/orig_04_olla.jpg","cap":"현장 키오스크 좌석도를 보고 다시 그린 개략도(축척 없음)"}
   },
   {
     no: 5,
