@@ -198,7 +198,7 @@ function detailHtml(p){
    '<details><summary>상세 정보</summary><div class="more">'+
     '<p><b>한줄 평</b>'+esc(p.summary)+'</p><p><b>입장·이용</b>'+esc(p.entry)+'</p><p><b>주요 시설</b>'+esc(p.facilities)+'</p>'+
     '<p><b>휴게 공간</b>'+esc(p.rest)+'</p><p><b>학습 환경·좌석 배치</b>'+esc(p.env)+'</p>'+(p.extra?'<p><b>기타</b>'+esc(p.extra)+'</p>':'')+
-    '<p><b>접근성</b>'+esc(p.access)+'</p><p><b>방문일</b>'+esc(p.visit)+'</p></div></details>'+
+    '<p><b>접근성</b>'+esc(p.access)+'</p></div></details>'+
    '<div class="links"><a href="'+esc(mapUrl(p))+'" target="_blank" rel="noopener">네이버 지도에서 보기</a></div>'+
   '</article>';
 }
