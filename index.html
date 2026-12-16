@@ -74,6 +74,11 @@ summary{cursor:pointer;color:var(--accent);font-size:.9rem;font-weight:500}
 .gal .ph{display:block;width:100%;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--bg);aspect-ratio:4/3}
 .gal img{width:100%;height:100%;object-fit:cover;display:block}
 .gal figcaption{font-size:.78rem;color:var(--muted);margin-top:3px}
+details.plan{margin:10px 0}
+.planbtn{display:block;width:100%;padding:0;border:1px solid var(--line,#d5dae3);border-radius:10px;overflow:hidden;background:#fff;margin-top:6px}
+.planbtn img{width:100%;height:auto;display:block}
+.plancap{font-size:.78rem;color:var(--muted);margin:4px 0}
+.planlink{font-size:.82rem}
 #lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px}
 #lb img{max-width:100%;max-height:82%;object-fit:contain;border-radius:6px}
 #lb p{color:#fff;margin:0;font-size:.9rem}
@@ -124,7 +129,7 @@ var DATA = CAFES.map(function(c){
   if(c.restroom) tags.push("화장실");
   var o={}; for(var k in c) o[k]=c[k];
   o.noiseLabel=c.noise; o.noise=c.noise==="매우 조용"?1:c.noise==="조용"?2:3; o.tags=tags;
-  o.photos=c.photos||[];
+  o.photos=c.photos||[];o.plan=c.plan||null;
   return o;
 });
 
@@ -176,13 +181,18 @@ function galleryHtml(p){
     return '<figure><button class="ph" data-photo="'+esc(ph.src)+'" data-cap="'+esc(ph.cap||"")+'"><img src="'+esc(ph.src)+'" alt="'+esc(p.name+" "+(ph.cap||"사진"))+'" loading="lazy"></button>'+(ph.cap?'<figcaption>'+esc(ph.cap)+'</figcaption>':'')+'</figure>';
   }).join("")+'</div>';
 }
+function planHtml(p){
+  if(!p.plan) return '';
+  return '<details class="plan" open><summary>도면(좌석 배치도)</summary><button class="ph planbtn" data-photo="'+esc(p.plan.src)+'" data-cap="'+esc(p.plan.cap||"")+'"><img src="'+esc(p.plan.src)+'" alt="'+esc(p.name)+' 좌석 배치도" loading="lazy"></button>'+
+  '<p class="plancap">'+esc(p.plan.cap||"")+'</p><a class="planlink" href="'+esc(p.plan.src)+'" target="_blank" rel="noopener">원본 크게 보기(확대 가능)</a></details>';
+}
 function detailHtml(p){
   return '<button class="back" data-back="1">← 목록으로</button>'+
   '<article class="detail">'+
    '<h2>'+badge(p)+' '+esc(p.name)+'</h2><p class="addr">'+esc(p.addr)+'</p>'+galleryHtml(p)+
    '<dl class="facts"><dt>운영</dt><dd>'+esc(p.hours)+'</dd><dt>좌석</dt><dd><span class="num">'+p.seats+'</span>석</dd>'+
    '<dt>소음</dt><dd><span class="pill n'+p.noise+'">'+nlabel(p.noise)+'</span></dd><dt>혼잡도</dt><dd>'+esc(p.crowd)+'</dd>'+
-   '<dt>대표 요금</dt><dd>'+esc(p.priceShort)+'</dd></dl>'+
+   '<dt>대표 요금</dt><dd>'+esc(p.priceShort)+'</dd></dl>'+planHtml(p)+
    '<ul class="tags">'+p.tags.map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ul>'+
    '<details open><summary>요금표</summary><div class="prices">'+priceHtml(p.price)+'</div></details>'+
    '<details><summary>상세 정보</summary><div class="more">'+
