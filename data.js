@@ -306,7 +306,8 @@ var CAFES = [
     dayPrice: 13000,
     lat: null,
     lng: null,
-    photos: []
+    photos: [],
+    plan: {"src":"photos/plan_08_ebraim.png"}
   },
   {
     no: 9,
@@ -338,7 +339,8 @@ var CAFES = [
     dayPrice: 13000,
     lat: null,
     lng: null,
-    photos: []
+    photos: [],
+    plan: {"src":"photos/plan_09_synergy.png"}
   },
   {
     no: 10,
@@ -373,7 +375,8 @@ var CAFES = [
     dayPrice: 19000,
     lat: null,
     lng: null,
-    photos: []
+    photos: [],
+    plan: {"src":"photos/plan_10_planA.png"}
   },
   {
     no: 11,
@@ -439,7 +442,8 @@ var CAFES = [
     dayPrice: 15000,
     lat: null,
     lng: null,
-    photos: []
+    photos: [],
+    plan: {"src":"photos/plan_12_leheim.png"}
   },
   {
     no: 13,
@@ -505,6 +509,7 @@ var CAFES = [
     dayPrice: 13000,
     lat: null,
     lng: null,
-    photos: []
+    photos: [],
+    plan: {"src":"photos/plan_14_gongganssam.png"}
   }
 ];
