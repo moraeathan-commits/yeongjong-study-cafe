@@ -6,7 +6,7 @@
                 no(번호)를 15, 16 ... 으로 바꾼 뒤 내용을 고치세요.
                 블록과 블록 사이의 쉼표(,)를 잊지 마세요.
    [요금 수정]  price 안의 줄 하나가 요금표 한 줄입니다. "이름: 내용" 모양으로 쓰세요.
-   [도면 추가] 카페 블록에 plan: {"src":"photos/파일명.jpg","cap":"설명"} 한 줄을 넣으면 '도면' 칸이 생깁니다.
+   [도면 추가] 카페 블록에 plan: {"src":"photos/파일명.png"} 한 줄을 넣으면 '도면' 칸이 생깁니다.
    [사진 추가]  1) photos 폴더에 사진을 올립니다. (가로 1200px 정도, .jpg 권장)
                 2) 해당 카페의 photos 목록에  {src:"photos/파일이름.jpg", cap:"설명"}  을 한 줄 추가합니다.
    [화장실]    restroom: true 이면 "화장실" 필터에 잡힙니다. 없는 곳은 false 로 바꾸세요.
@@ -56,7 +56,7 @@ var CAFES = [
       {"src":"photos/01_mega24_1.jpg","cap":"창가 좌석과 안내문"},
       {"src":"photos/01_mega24_2.jpg","cap":"좌석 공간"}
     ],
-    plan: {"src":"photos/plan_01_mega24.png","orig":"photos/orig_01_mega24.jpg","cap":"현장 키오스크 좌석도를 보고 다시 그린 개략도(축척 없음)"}
+    plan: {"src":"photos/plan_01_mega24.png"}
   },
   {
     no: 2,
@@ -97,7 +97,7 @@ var CAFES = [
       {"src":"photos/02_around_2.jpg","cap":"방음 패널 좌석 공간"},
       {"src":"photos/02_around_3.jpg","cap":"안마의자"}
     ],
-    plan: {"src":"photos/plan_02_around.png","orig":"photos/orig_02_around.jpg","cap":"현장 키오스크 좌석도를 보고 다시 그린 개략도(축척 없음)"}
+    plan: {"src":"photos/plan_02_around.png"}
   },
   {
     no: 3,
@@ -137,7 +137,7 @@ var CAFES = [
       {"src":"photos/03_goyo101_2.jpg","cap":"충전기·문구 비치대"},
       {"src":"photos/03_goyo101_3.jpg","cap":"스터디룸"}
     ],
-    plan: {"src":"photos/plan_03_goyo101.png","orig":"photos/orig_03_goyo101.jpg","cap":"현장 키오스크 좌석도를 보고 다시 그린 개략도(축척 없음)"}
+    plan: {"src":"photos/plan_03_goyo101.png"}
   },
   {
     no: 4,
@@ -175,7 +175,7 @@ var CAFES = [
       {"src":"photos/04_olla_1.jpg","cap":"음료·휴게 코너"},
       {"src":"photos/04_olla_2.jpg","cap":"플러스존·프리존 안내"}
     ],
-    plan: {"src":"photos/plan_04_olla.png","orig":"photos/orig_04_olla.jpg","cap":"현장 키오스크 좌석도를 보고 다시 그린 개략도(축척 없음)"}
+    plan: {"src":"photos/plan_04_olla.png"}
   },
   {
     no: 5,

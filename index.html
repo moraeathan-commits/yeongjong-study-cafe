@@ -184,7 +184,7 @@ function galleryHtml(p){
 function planHtml(p){
   if(!p.plan) return '';
   return '<details class="plan" open><summary>도면(좌석 배치도)</summary><button class="ph planbtn" data-photo="'+esc(p.plan.src)+'" data-cap="'+esc(p.plan.cap||"")+'"><img src="'+esc(p.plan.src)+'" alt="'+esc(p.name)+' 좌석 배치도" loading="lazy"></button>'+
-  '<p class="plancap">'+esc(p.plan.cap||"")+'</p><a class="planlink" href="'+esc(p.plan.src)+'" target="_blank" rel="noopener">도면 크게 보기(확대 가능)</a>'+(p.plan.orig?' · <a class="planlink" href="'+esc(p.plan.orig)+'" target="_blank" rel="noopener">키오스크 원본 사진</a>':'')+'</details>';
+  (p.plan.cap?'<p class="plancap">'+esc(p.plan.cap)+'</p>':'')+'<a class="planlink" href="'+esc(p.plan.src)+'" target="_blank" rel="noopener">도면 크게 보기(확대 가능)</a>'+(p.plan.orig?' · <a class="planlink" href="'+esc(p.plan.orig)+'" target="_blank" rel="noopener">키오스크 원본 사진</a>':'')+'</details>';
 }
 function detailHtml(p){
   return '<button class="back" data-back="1">← 목록으로</button>'+
