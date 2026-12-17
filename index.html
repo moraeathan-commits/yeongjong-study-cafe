@@ -84,14 +84,15 @@ details.plan{margin:10px 0}
 #lb p{color:#fff;margin:0;font-size:.9rem}
 #lb button{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:14px;border:0;border-radius:8px;background:#fff;color:#141C2B;padding:6px 12px}
 /* map pins (custom overlays) */
-.pin{transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;cursor:pointer;font-family:var(--font-body)}
-.pin .dot{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--accent);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.pin{position:relative;width:0;height:0;cursor:pointer;font-family:var(--font-body)}
+/* 핀 끝(뾰족한 부분)이 지도 좌표와 정확히 같은 지점에 오도록 기준점을 핀 끝에 둠 */
+.pin .dot{position:absolute;left:0;top:-30px;width:30px;height:30px;border-radius:50% 50% 50% 0;transform-origin:0 100%;transform:rotate(-45deg);background:var(--accent);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
 .pin .dot i{transform:rotate(45deg);font:700 .8rem var(--font-num);font-style:normal;color:#fff}
 .pin.sky .dot{background:var(--sky)}
-.pin .lab{margin-top:3px;background:#fff;color:#141C2B;border-radius:6px;padding:1px 6px;font-size:.74rem;font-weight:700;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.pin .lab{position:absolute;left:0;top:6px;transform:translateX(-50%);background:#fff;color:#141C2B;border-radius:6px;padding:1px 6px;font-size:.74rem;font-weight:700;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 .pin.on .dot{background:#E5484D;transform:rotate(-45deg) scale(1.2)}
 .pin.on{z-index:10}
-.pin .lab{position:relative}.pin.stack .lab{font-size:.7rem}
+.pin.stack .lab{font-size:.7rem}
 [hidden]{display:none!important}
 .head{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap}
 .nav{display:flex;gap:2px}
@@ -438,7 +439,7 @@ function spread(){
       var el=pins[no].getContent();
       el.style.marginLeft=n>1?((i-(n-1)/2)*40)+"px":"";
       el.classList.toggle("stack",n>1);
-      el.querySelector(".lab").style.top=n>1?(i*22)+"px":"";
+      el.querySelector(".lab").style.top=n>1?(6+i*22)+"px":"";
     });
   });
 }
@@ -477,7 +478,7 @@ function makePin(p){
   el.className="pin"+(p.area==="하늘도시"?" sky":"");
   el.innerHTML='<div class="dot"><i>'+p.no+'</i></div><div class="lab">'+esc(p.name.replace(/ ?스터디카페| ?운서점| ?영종점/g,""))+'</div>';
   el.addEventListener("click",function(){select(p.no)});
-  return new kakao.maps.CustomOverlay({position:pos[p.no],content:el,yAnchor:1,xAnchor:0.5,zIndex:1});
+  return new kakao.maps.CustomOverlay({position:pos[p.no],content:el,yAnchor:0,xAnchor:0,zIndex:1});
 }
 function refreshPins(){
   var vis={}; visible().forEach(function(p){vis[p.no]=true});
