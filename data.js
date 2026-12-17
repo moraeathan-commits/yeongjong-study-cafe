@@ -208,7 +208,8 @@ var CAFES = [
     dayPrice: 9000,
     lat: null,
     lng: null,
-    photos: []
+    photos: [],
+    plan: {"src":"photos/plan_05_consenter.png"}
   },
   {
     no: 6,
@@ -241,7 +242,8 @@ var CAFES = [
     dayPrice: 10000,
     lat: null,
     lng: null,
-    photos: []
+    photos: [],
+    plan: {"src":"photos/plan_06_oneul.png"}
   },
   {
     no: 7,
@@ -272,7 +274,8 @@ var CAFES = [
     dayPrice: 12200,
     lat: null,
     lng: null,
-    photos: []
+    photos: [],
+    plan: {"src":"photos/plan_07_dream.png"}
   },
   {
     no: 8,
@@ -412,7 +415,8 @@ var CAFES = [
     dayPrice: 16000,
     lat: null,
     lng: null,
-    photos: []
+    photos: [],
+    plan: {"src":"photos/plan_11_theoreuda.png"}
   },
   {
     no: 12,
