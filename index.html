@@ -311,18 +311,21 @@ function fit(){
   visible().forEach(function(p){ if(pos[p.no]){ b.extend(pos[p.no]); n++; } });
   if(n) map.setBounds(b,60,60,60,60);
 }
-/* 지도를 영종도 안에서만 보이게: 너무 멀리 축소하지 못하게 하고, 영종도 밖으로 끌면 되돌림 */
-var VIEW={s:37.445,n:37.535,w:126.41,e:126.59, maxLevel:9};
+/* 지도를 영종도 주변(장봉도~영종진, 세어도~매도랑)까지만 보이게.
+   화면에 보이는 범위가 이 상자 밖으로 나가면 안쪽으로 되돌림. 범위를 바꾸려면 s(남) n(북) w(서) e(동) 숫자를 고치세요. */
+var VIEW={s:37.41,n:37.585,w:126.24,e:126.61, maxLevel:9};
 function lockToYJ(){
   map.setMaxLevel(VIEW.maxLevel);
   kakao.maps.event.addListener(map,"idle",function(){
-    var c=map.getCenter(), lat=c.getLat(), lng=c.getLng();
-    var la=Math.min(VIEW.n,Math.max(VIEW.s,lat)), ln=Math.min(VIEW.e,Math.max(VIEW.w,lng));
-    if(la!==lat || ln!==lng) map.panTo(new kakao.maps.LatLng(la,ln));
+    var b=map.getBounds(), sw=b.getSouthWest(), ne=b.getNorthEast(), c=map.getCenter();
+    var hLat=(ne.getLat()-sw.getLat())/2, hLng=(ne.getLng()-sw.getLng())/2;
+    function clamp(v,lo,hi,h){ return (hi-lo)<=2*h ? (lo+hi)/2 : Math.min(hi-h,Math.max(lo+h,v)); }
+    var la=clamp(c.getLat(),VIEW.s,VIEW.n,hLat), ln=clamp(c.getLng(),VIEW.w,VIEW.e,hLng);
+    if(Math.abs(la-c.getLat())>1e-6 || Math.abs(ln-c.getLng())>1e-6) map.panTo(new kakao.maps.LatLng(la,ln));
   });
 }
 function initMap(){
-  map=new kakao.maps.Map($("map"),{center:new kakao.maps.LatLng(37.49,126.52),level:8});
+  map=new kakao.maps.Map($("map"),{center:new kakao.maps.LatLng(37.497,126.43),level:9});
   lockToYJ();
   geocoder=new kakao.maps.services.Geocoder(); places=new kakao.maps.services.Places();
   var cache=cacheGet(), i=0, src={};
