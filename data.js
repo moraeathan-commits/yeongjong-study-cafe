@@ -324,7 +324,13 @@ var CAFES = [
     dayPrice: 13000,
     lat: null,
     lng: null,
-    photos: [],
+    photos: [
+      {"src":"photos/08_ephraim_1.jpg","cap":"카페테리아와 스터디룸 입구"},
+      {"src":"photos/08_ephraim_2.jpg","cap":"스터디존 입구 복도"},
+      {"src":"photos/08_ephraim_3.jpg","cap":"카페존 입구와 물품 선반(담요·방석)"},
+      {"src":"photos/08_ephraim_4.jpg","cap":"1인 개인실 내부"},
+      {"src":"photos/08_ephraim_5.jpg","cap":"개인실 줄과 열람석"}
+    ],
     plan: {"src":"photos/plan_08_ebraim.png"}
   },
   {
