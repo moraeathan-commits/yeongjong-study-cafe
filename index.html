@@ -260,6 +260,7 @@ var DATA = CAFES.map(function(c){
   if(/사물함|락커/.test(all)) tags.push("사물함");
   if(/스터디룸|세미나실|2인룸|6인룸|미팅룸/.test(all)) tags.push("스터디룸");
   if(/칸막이|파티션|커튼 책상|개인실/.test(c.facilities+" "+c.env+" "+c.price.join(" "))) tags.push("칸막이 책상");
+  if(c.hideSeat) tags=tags.filter(function(t){return c.hideSeat.indexOf(t)<0});
   var o={}; for(var k in c) o[k]=c[k];
   o.noiseLabel=c.noise; o.noise=c.noise==="매우 조용"?1:c.noise==="조용"?2:3; o.tags=tags;
   o.photos=c.photos||[];o.plan=c.plan||null; o.px=parsePrices(c.price);
