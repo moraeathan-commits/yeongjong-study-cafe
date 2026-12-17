@@ -271,8 +271,8 @@ function initMap(){
   map=new kakao.maps.Map($("map"),{center:new kakao.maps.LatLng(37.505,126.55),level:8});
   geocoder=new kakao.maps.services.Geocoder(); places=new kakao.maps.services.Places();
   /* 지도 이동 범위를 영종도로 제한 */
-  map.setMaxLevel(9);
-  var LIM={s:37.43,n:37.57,w:126.42,e:126.63};
+  map.setMaxLevel(8);
+  var LIM={s:37.45,n:37.57,w:126.44,e:126.60};
   function keepIn(){
     var c=map.getCenter(), la=c.getLat(), ln=c.getLng();
     var a=Math.min(Math.max(la,LIM.s),LIM.n), o=Math.min(Math.max(ln,LIM.w),LIM.e);
