@@ -23,7 +23,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-siz
 button{font:inherit;cursor:pointer}
 input[type=search]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-width:0}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.top{padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--line);display:grid;gap:8px}
+.top{padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--line);display:grid;gap:8px;position:relative;z-index:20}
 .top>*{min-width:0}
 .top h1{font-size:1.15rem;margin:0;letter-spacing:-.01em}
 .top .sub{color:var(--muted);font-size:.82rem;font-weight:400;margin-left:8px}
@@ -33,6 +33,49 @@ input[type=search]{font:inherit;color:var(--ink);background:var(--surface);borde
 .chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 11px;font-size:.84rem;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .sep{width:1px;height:20px;background:var(--line)}
+/* 상단 메뉴 */
+.toprow{display:flex;align-items:center;flex-wrap:wrap;gap:4px 20px}
+.nav{display:flex;gap:4px}
+.nav button{border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);padding:4px 8px;font-size:.92rem;font-weight:500}
+.nav button[aria-current=page]{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
+/* 검색 + 필터 줄 */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:relative}
+.bar input[type=search]{flex:1 0 160px;max-width:260px}
+.bar .rowf{overflow:visible;padding-bottom:0}
+.dds{display:flex;gap:6px;flex-wrap:wrap}
+.dd{position:relative}
+.ddbtn{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:5px 9px 5px 11px;font-size:.84rem;white-space:nowrap}
+.ddbtn svg{width:14px;height:14px;flex:none}
+.ddbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+.ddbtn.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:500}
+.ddpanel{position:absolute;top:calc(100% + 6px);left:0;z-index:30;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.16);padding:10px 12px;min-width:180px;font-size:.88rem}
+.ddpanel[hidden]{display:none}
+.ck{display:flex;align-items:center;gap:8px;padding:5px 0;cursor:pointer;white-space:nowrap}
+.ck input{width:16px;height:16px;margin:0;accent-color:var(--accent)}
+#pricepanel{width:320px}
+.pstep{margin:0 0 10px}
+.pstep>b{display:block;font-size:.76rem;color:var(--muted);font-weight:500;margin-bottom:5px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{flex:1;border:0;border-left:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 4px;font-size:.82rem;white-space:nowrap}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.hint{color:var(--muted);font-size:.8rem;margin:0}
+.slider{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.slider b{font-size:.76rem;color:var(--muted);font-weight:500}
+#pmax{display:block;width:100%;margin:6px 0 0;accent-color:var(--accent)}
+#pmax:disabled{opacity:.45}
+.pfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:9px}
+.psum{font-size:.84rem;font-weight:500;min-width:0}
+.psum.off{color:var(--muted);font-weight:400}
+.reset{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:4px 10px;font-size:.8rem}
+.mprice{color:var(--accent);font-weight:500}
+/* 공간 비교 (준비 중) */
+#compare{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:24px}
+#compare[hidden]{display:none}
+#compare div{max-width:30em;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;color:var(--muted)}
+#compare h2{color:var(--ink);font-size:1.05rem;margin:0 0 6px}
+.app[hidden],.bar[hidden]{display:none}
 .app{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 400px}
 #mapwrap{position:relative;overflow:hidden;min-height:0;background:var(--accent-soft)}
 #map{position:absolute;inset:0;overflow:hidden}
@@ -96,28 +139,56 @@ details.plan{margin:10px 0}
   .app{grid-template-columns:1fr;grid-template-rows:minmax(260px,45%) minmax(0,1fr)}
   #side{border-left:0;border-top:1px solid var(--line)}
   .top .sub{display:none}
-  /* 모바일: 필터 칩이 옆으로 숨지 않게 줄바꿈 */
-  .top>.rowf{flex-wrap:wrap;overflow-x:visible}
-  .top>.rowf input[type=search]{flex:1 0 120px;max-width:none}
+  /* 모바일: 검색창 한 줄, 지역·필터는 줄바꿈, 펼친 메뉴는 화면 폭에 맞춤 */
+  .top{padding:8px 12px}
+  .toprow{justify-content:space-between}
+  .bar input[type=search]{flex:1 0 100%;max-width:none}
   .top .sep{display:none}
-  #tagbtns{flex-wrap:wrap;overflow-x:visible;width:100%;gap:6px}
-  #tagbtns .chip{padding:4px 9px;font-size:.8rem}
+  .dd{position:static}
+  .ddpanel,#pricepanel{left:0;right:0;width:auto;min-width:0}
 }
 @media (prefers-reduced-motion:no-preference){.item{transition:border-color .15s}}
 </style>
 </head>
 <body>
 <div class="top">
-  <h1>영종 스터디카페 지도<span class="sub">운서·하늘도시 14곳 현장 조사</span></h1>
-  <div class="rowf">
+  <div class="toprow">
+    <h1>영종 스터디카페 지도<span class="sub">운서·하늘도시 14곳 현장 조사</span></h1>
+    <nav class="nav" aria-label="메뉴">
+      <button data-view="explore" aria-current="page">공간 탐색</button>
+      <button data-view="compare" aria-current="false">공간 비교</button>
+    </nav>
+  </div>
+  <div class="bar" id="filterbar">
     <input type="search" id="q" placeholder="이름이나 주소 검색" aria-label="검색">
-    <span id="areas" class="rowf"></span><span class="sep"></span><span id="tagbtns" class="rowf"></span>
+    <span id="areas" class="rowf"></span><span class="sep"></span>
+    <div class="dds">
+      <div class="dd" data-dd="price">
+        <button class="ddbtn" data-ddbtn="price" aria-expanded="false" aria-controls="pricepanel"><span class="ddl">이용 요금</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="ddpanel" id="pricepanel" hidden>
+          <div class="pstep"><b>① 이용권 종류</b><div class="seg" id="ptype"></div></div>
+          <div class="pstep"><b id="pdurlabel">② 이용 시간·기간</b><div class="opts" id="pdur"></div></div>
+          <div class="pstep"><div class="slider"><b>③ 최대 이용 요금</b><span class="num" id="pmaxval"></span></div>
+            <input type="range" id="pmax" min="0" aria-label="최대 이용 요금"></div>
+          <div class="pfoot"><span class="psum" id="psum"></span><button class="reset" id="preset">초기화</button></div>
+        </div>
+      </div>
+      <div class="dd" data-dd="seat">
+        <button class="ddbtn" data-ddbtn="seat" aria-expanded="false" aria-controls="seatpanel"><span class="ddl">좌석 유형</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="ddpanel" id="seatpanel" hidden></div>
+      </div>
+      <div class="dd" data-dd="fac">
+        <button class="ddbtn" data-ddbtn="fac" aria-expanded="false" aria-controls="facpanel"><span class="ddl">시설</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="ddpanel" id="facpanel" hidden></div>
+      </div>
+    </div>
   </div>
 </div>
 <div class="app">
   <div id="mapwrap"><div id="map"></div><div id="mapmsg"><div id="mapmsgbody"></div></div></div>
   <aside id="side" aria-label="스터디카페 목록"></aside>
 </div>
+<section id="compare" hidden aria-label="공간 비교"><div><h2>공간 비교</h2><p style="margin:0">여러 스터디카페를 나란히 비교하는 화면이 들어갈 자리입니다. 비교 항목은 준비 중입니다.</p></div></section>
 <div id="lb" role="dialog" aria-label="사진 크게 보기"><button id="lbx">닫기</button><img id="lbi" alt=""><p id="lbc"></p></div>
 
 <script>
@@ -125,6 +196,32 @@ details.plan{margin:10px 0}
 <script>document.write('<script src="data.js?t='+Date.now()+'"><\/script>')</script>
 <script>
 /* ========== 데이터 가공 (data.js의 CAFES를 화면용으로 변환) ========== */
+/* 요금표(price) 줄에서 이용권별 가격을 읽어 옴. data.js는 그대로 두고 화면에서만 해석함.
+   - 당일 시간권: 줄 이름에 당일·1회·일일·일회  → {시간: 원}
+   - 정액 시간권: 시간권·충전권·시간제·정액권      → {시간: 원}
+   - 기간권: 기간권·기간제·기간 이용권 (7일=1주, 14일=2주, 28일=4주로 환산) → {주: 원}
+   - 스터디룸·세미나실·사물함·고정석·지정석·전용석·1인실 줄은 제외 (자유석 일반 이용권만 비교)
+   - 같은 기간에 '1일 N시간' 제한이 붙은 기간권이 여럿이면 제한이 가장 느슨한 것을 사용 */
+function parsePasses(lines){
+  var out={day:{},fixed:{},period:{}}, rank={day:{},fixed:{},period:{}};
+  lines.forEach(function(line){
+    var i=line.indexOf(": "); if(i<0) return;
+    var label=line.slice(0,i), body=line.slice(i+2).replace(/\([^)]*\)/g,"");
+    if(/스터디룸|세미나실|사물함|락커|고정석|지정석|전용석|1인실|환불/.test(label)) return;
+    var kind=/당일|1회|일일|일회/.test(label)?"day":/시간권|충전권|시간제|정액권/.test(label)?"fixed":/기간/.test(label)?"period":null;
+    if(!kind) return;
+    var cap=label.match(/1일\s*(\d+)시간/), r=cap?+cap[1]:Infinity;
+    var re=/(\d+)\s*(시간|주|일)(\+사물함)?\s*([\d,]+)원/g, m;
+    while((m=re.exec(body))){
+      var n=+m[1], u=m[2], won=+m[4].replace(/,/g,"");
+      if(kind==="period"){ if(u==="일"){ if(n%7) continue; n=n/7; } else if(u!=="주") continue; }
+      else if(u!=="시간") continue;
+      var pr=rank[kind][n];
+      if(pr==null || r>pr || (r===pr && won<out[kind][n])){ out[kind][n]=won; rank[kind][n]=r; }
+    }
+  });
+  return out;
+}
 var DATA = CAFES.map(function(c){
   var all=[c.name,c.facilities,c.rest,c.env,c.extra,c.entry,c.price.join(" ")].join(" "), fac=c.facilities+" "+c.extra+" "+c.rest, tags=[];
   if(c.h24) tags.push("24시간");
@@ -136,13 +233,23 @@ var DATA = CAFES.map(function(c){
   var o={}; for(var k in c) o[k]=c[k];
   o.noiseLabel=c.noise; o.noise=c.noise==="매우 조용"?1:c.noise==="조용"?2:3; o.tags=tags;
   o.photos=c.photos||[];o.plan=c.plan||null;
+  o.pass=parsePasses(c.price||[]);
   return o;
 });
 
 
 /* ========== 화면 ========== */
-var TAGS = ["24시간","프린터","안마의자","사물함","스터디룸","칸막이 책상"];
-var state = {area:"전체", tags:{}, q:"", sel:null};
+/* 필터 분류: 시설(여러 개 선택 시 모두 갖춘 곳), 좌석 유형(여러 개 선택 시 모두 갖춘 곳) */
+var FAC_TAGS = ["24시간","프린터","안마의자","사물함"];
+var SEAT_TAGS = ["칸막이 책상","스터디룸"];
+/* 이용 요금 필터. 선택지와 슬라이더 범위는 data.js 요금표에서 확인한 값 기준 */
+var PASS = {
+  day:   {label:"당일 시간권", step2:"② 이용 시간", unit:"시간", opts:[2,4,6,8],   max:15000,  step:500},
+  fixed: {label:"정액 시간권", step2:"② 이용 시간", unit:"시간", opts:[30,50,100], max:160000, step:5000},
+  period:{label:"기간권",      step2:"② 이용 기간", unit:"주",   opts:[1,2,4],     max:200000, step:10000}
+};
+var PASS_ORDER = ["day","fixed","period"];
+var state = {area:"전체", tags:{}, q:"", sel:null, view:"explore", price:{type:null, dur:null, max:null}};
 var $ = function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function nlabel(n){return n===1?"매우 조용":n===2?"조용":"보통"}
@@ -155,20 +262,61 @@ function priceHtml(lines){
   }).join("");
 }
 function byNo(no){return DATA.filter(function(p){return p.no===no})[0]}
+function won(n){return n.toLocaleString("ko-KR")+"원"}
+function priceOn(){return !!(state.price.type && state.price.dur)}
+/* 선택한 이용권·시간(기간)의 실제 요금. 판매하지 않거나 확인되지 않으면 null */
+function passPrice(p){
+  var v=p.pass[state.price.type]; v=v&&v[state.price.dur];
+  return v==null?null:v;
+}
 function visible(){
-  var q=state.q.trim().toLowerCase();
+  var q=state.q.trim().toLowerCase(), pon=priceOn();
   return DATA.filter(function(p){
     if(state.area!=="전체" && p.area!==state.area) return false;
     for(var t in state.tags){ if(state.tags[t] && p.tags.indexOf(t)<0) return false; }
     if(q && (p.name+" "+p.addr).toLowerCase().indexOf(q)<0) return false;
+    if(pon){ var v=passPrice(p); if(v==null || v>state.price.max) return false; }
     return true;
   });
 }
 function buildFilters(){
   $("areas").innerHTML=["전체","운서","하늘도시"].map(function(a){
     return '<button class="chip" data-area="'+a+'" aria-pressed="'+(state.area===a)+'">'+a+'</button>';}).join("");
-  $("tagbtns").innerHTML=TAGS.map(function(t){
-    return '<button class="chip" data-tag="'+t+'" aria-pressed="'+(!!state.tags[t])+'">'+t+'</button>';}).join("");
+  function checks(list){ return list.map(function(t){
+    return '<label class="ck"><input type="checkbox" data-tag="'+t+'"'+(state.tags[t]?' checked':'')+'>'+t+'</label>';}).join(""); }
+  $("seatpanel").innerHTML=checks(SEAT_TAGS);
+  $("facpanel").innerHTML=checks(FAC_TAGS);
+  buildPrice(); markDd();
+}
+/* 드롭다운 버튼: 선택된 조건이 있으면 강조하고, 체크한 개수를 표시 */
+function markDd(){
+  function cnt(list){ return list.filter(function(t){return state.tags[t]}).length; }
+  [["seat","좌석 유형",cnt(SEAT_TAGS)],["fac","시설",cnt(FAC_TAGS)],["price","이용 요금",0]].forEach(function(d){
+    var b=document.querySelector('[data-ddbtn="'+d[0]+'"]');
+    b.classList.toggle("on", d[0]==="price"?priceOn():d[2]>0);
+    b.querySelector(".ddl").textContent=d[1]+(d[2]>0?" "+d[2]:"");
+  });
+}
+function buildPrice(){
+  var pr=state.price, cfg=pr.type?PASS[pr.type]:null;
+  $("ptype").innerHTML=PASS_ORDER.map(function(k){
+    return '<button data-ptype="'+k+'" aria-pressed="'+(pr.type===k)+'">'+PASS[k].label+'</button>';}).join("");
+  $("pdurlabel").textContent=cfg?cfg.step2:"② 이용 시간·기간";
+  $("pdur").innerHTML=cfg?cfg.opts.map(function(n){
+    return '<button class="chip" data-pdur="'+n+'" aria-pressed="'+(pr.dur===n)+'">'+n+cfg.unit+'</button>';}).join("")
+    :'<p class="hint">이용권 종류를 먼저 선택하세요.</p>';
+  var s=$("pmax");
+  s.max=cfg?cfg.max:0; s.step=cfg?cfg.step:1; s.value=cfg?pr.max:0; s.disabled=!priceOn();
+  priceText();
+}
+function priceText(){
+  var pr=state.price, cfg=pr.type?PASS[pr.type]:null;
+  $("pmaxval").textContent=priceOn()?won(pr.max)+" 이하":"";
+  var t, off=false;
+  if(!cfg){ t="가격 필터 미적용"; off=true; }
+  else if(!pr.dur){ t=cfg.label+" · "+(pr.type==="period"?"기간":"시간")+"을 선택하세요"; off=true; }
+  else t=cfg.label+" · "+pr.dur+cfg.unit+" · "+won(pr.max)+" 이하";
+  $("psum").textContent=t; $("psum").classList.toggle("off",off);
 }
 function badge(p){return '<span class="badge'+(p.area==="하늘도시"?' sky':'')+'">'+p.no+'</span>'}
 function listHtml(list){
@@ -177,7 +325,7 @@ function listHtml(list){
    list.map(function(p){
     return '<button class="item" data-no="'+p.no+'" aria-current="'+(state.sel===p.no)+'">'+
       '<span class="nm">'+badge(p)+esc(p.name)+'</span>'+
-      '<span class="meta"><span>'+esc(p.area)+'</span>'+(p.photos.length?'<span>사진 '+p.photos.length+'</span>':'')+'<span class="pill n'+p.noise+'">'+nlabel(p.noise)+'</span><span><span class="num">'+p.seats+'</span>석</span><span>'+esc(p.priceShort)+'</span></span>'+
+      '<span class="meta"><span>'+esc(p.area)+'</span>'+(p.photos.length?'<span>사진 '+p.photos.length+'</span>':'')+'<span class="pill n'+p.noise+'">'+nlabel(p.noise)+'</span><span><span class="num">'+p.seats+'</span>석</span>'+(priceOn()?'<span class="mprice">'+esc(state.price.dur+PASS[state.price.type].unit+" "+won(passPrice(p)))+'</span>':'<span>'+esc(p.priceShort)+'</span>')+'</span>'+
       (pos[p.no]===false?'<span class="nopos">지도에서 위치를 찾지 못했습니다</span>':'')+
     '</button>';}).join("");
 }
@@ -348,11 +496,49 @@ document.addEventListener("click",function(e){
   var b=e.target.closest("button"); if(!b) return;
   if(b.dataset.photo){ $("lbi").src=b.dataset.photo; $("lbc").textContent=b.dataset.cap||""; $("lb").style.display="flex"; return; }
   if(b.dataset.area){state.area=b.dataset.area;state.sel=null;buildFilters();renderSide();if(map){refreshPins();fit();}}
-  else if(b.dataset.tag){state.tags[b.dataset.tag]=!state.tags[b.dataset.tag];state.sel=null;buildFilters();renderSide();if(map){refreshPins();fit();}}
+  else if(b.dataset.ddbtn){toggleDd(b.dataset.ddbtn)}
+  else if(b.dataset.view){setView(b.dataset.view)}
+  else if(b.dataset.ptype){ if(state.price.type!==b.dataset.ptype){ state.price={type:b.dataset.ptype,dur:null,max:PASS[b.dataset.ptype].max}; buildPrice(); applyFilters(); } }
+  else if(b.dataset.pdur){ state.price.dur=+b.dataset.pdur; buildPrice(); applyFilters(); }
+  else if(b.id==="preset"){ state.price={type:null,dur:null,max:null}; buildPrice(); applyFilters(); }
   else if(b.dataset.no){select(+b.dataset.no)}
   else if(b.dataset.back){state.sel=null;renderSide();refreshPins();if(map)fit();}
 });
 $("q").addEventListener("input",function(e){state.q=e.target.value;state.sel=null;renderSide();if(map)refreshPins();});
+/* 필터 변경 → 목록·지도 갱신 (드롭다운은 열린 채 유지) */
+function applyFilters(){ state.sel=null; markDd(); renderSide(); if(map){refreshPins();fit();} }
+$("filterbar").addEventListener("change",function(e){
+  var t=e.target; if(t.dataset && t.dataset.tag){ state.tags[t.dataset.tag]=t.checked; applyFilters(); }
+});
+$("pmax").addEventListener("input",function(e){ state.price.max=+e.target.value; priceText(); applyFilters(); });
+/* 드롭다운 열기·닫기 */
+var openDd=null;
+function closeDd(){
+  if(!openDd) return;
+  var d=document.querySelector('[data-dd="'+openDd+'"]');
+  d.querySelector(".ddpanel").hidden=true; d.querySelector(".ddbtn").setAttribute("aria-expanded","false");
+  openDd=null;
+}
+function toggleDd(k){
+  var was=openDd; closeDd(); if(was===k) return;
+  var d=document.querySelector('[data-dd="'+k+'"]'), pn=d.querySelector(".ddpanel");
+  pn.style.marginLeft=""; pn.hidden=false; d.querySelector(".ddbtn").setAttribute("aria-expanded","true"); openDd=k;
+  /* PC에서 오른쪽 화면 밖으로 나가지 않게 */
+  var r=pn.getBoundingClientRect(), over=r.right-(window.innerWidth-8);
+  if(over>0 && getComputedStyle(d).position==="relative") pn.style.marginLeft=(-Math.min(over,r.left-8))+"px";
+}
+/* 메뉴 바깥을 누르면 닫힘 (선택한 조건은 유지). 캡처 단계에서 처리해 패널 안 버튼이 다시 그려져도 닫히지 않음 */
+document.addEventListener("click",function(e){ if(openDd && !e.target.closest(".dd")) closeDd(); },true);
+document.addEventListener("keydown",function(e){ if(e.key==="Escape" && openDd){ var k=openDd; closeDd(); document.querySelector('[data-ddbtn="'+k+'"]').focus(); } });
+/* 상단 메뉴: 공간 탐색 / 공간 비교 */
+function setView(v){
+  if(state.view===v) return;
+  state.view=v; closeDd();
+  document.querySelectorAll(".nav button").forEach(function(b){ b.setAttribute("aria-current",b.dataset.view===v?"page":"false"); });
+  var ex=v==="explore";
+  document.querySelector(".app").hidden=!ex; $("filterbar").hidden=!ex; $("compare").hidden=ex;
+  if(ex && map){ map.relayout(); fit(); }
+}
 buildFilters();renderSide();loadSdk();
 </script>
 </body>
