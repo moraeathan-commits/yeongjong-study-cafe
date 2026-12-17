@@ -363,7 +363,12 @@ var CAFES = [
     dayPrice: 13000,
     lat: null,
     lng: null,
-    photos: [],
+    photos: [
+      {"src":"photos/09_synergy_1.jpg","cap":"휴게 공간(커피머신·충전 거치대·냉장고)"},
+      {"src":"photos/09_synergy_2.jpg","cap":"베란다 테라스 좌석"},
+      {"src":"photos/09_synergy_3.jpg","cap":"입구 복도와 바 테이블"},
+      {"src":"photos/09_synergy_4.jpg","cap":"칸막이 열람석"}
+    ],
     plan: {"src":"photos/plan_09_synergy.png"}
   },
   {
