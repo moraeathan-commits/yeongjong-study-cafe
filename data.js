@@ -242,7 +242,12 @@ var CAFES = [
     dayPrice: 10000,
     lat: null,
     lng: null,
-    photos: [],
+    photos: [
+      {"src":"photos/06_oneul_1.jpg","cap":"입구 옆 휴게 코너"},
+      {"src":"photos/06_oneul_2.jpg","cap":"칸막이 좌석(열람 구역)"},
+      {"src":"photos/06_oneul_3.jpg","cap":"1인 집중 부스"},
+      {"src":"photos/06_oneul_4.jpg","cap":"노트북존 소파 좌석"}
+    ],
     plan: {"src":"photos/plan_06_oneul.png"}
   },
   {
