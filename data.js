@@ -494,7 +494,10 @@ var CAFES = [
     dayPrice: 10000,
     lat: null,
     lng: null,
-    photos: [],
+    photos: [
+      {"src":"photos/13_rodin_1.jpg","cap":"휴게 코너(냉장고·담요·분리수거함)"},
+      {"src":"photos/13_rodin_2.jpg","cap":"개인실과 칸막이 좌석 복도"}
+    ],
     plan: {"src":"photos/plan_13_rodin.png"}
   },
   {
