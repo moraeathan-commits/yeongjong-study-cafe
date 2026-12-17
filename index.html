@@ -270,6 +270,16 @@ function fit(){
 function initMap(){
   map=new kakao.maps.Map($("map"),{center:new kakao.maps.LatLng(37.505,126.55),level:8});
   geocoder=new kakao.maps.services.Geocoder(); places=new kakao.maps.services.Places();
+  /* 지도 이동 범위를 영종도로 제한 */
+  map.setMaxLevel(9);
+  var LIM={s:37.43,n:37.57,w:126.42,e:126.63};
+  function keepIn(){
+    var c=map.getCenter(), la=c.getLat(), ln=c.getLng();
+    var a=Math.min(Math.max(la,LIM.s),LIM.n), o=Math.min(Math.max(ln,LIM.w),LIM.e);
+    if(a!==la||o!==ln) map.panTo(new kakao.maps.LatLng(a,o));
+  }
+  kakao.maps.event.addListener(map,"dragend",keepIn);
+  kakao.maps.event.addListener(map,"zoom_changed",keepIn);
   var cache=cacheGet(), i=0;
   DATA.forEach(function(p){ if(p.lat!=null && p.lng!=null) cache[p.no]=[p.lat,p.lng]; });
   function next(){
