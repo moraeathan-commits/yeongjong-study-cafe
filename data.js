@@ -54,8 +54,8 @@ var CAFES = [
     lat: null,
     lng: null,
     photos: [
-      {"src":"photos/01_mega24_1.jpg","cap":"창가 좌석과 안내문"},
-      {"src":"photos/01_mega24_2.jpg","cap":"좌석 공간"}
+      {"src":"photos/01_mega24_1.jpg","cap":""},
+      {"src":"photos/01_mega24_2.jpg","cap":""}
     ],
     plan: {"src":"photos/plan_01_mega24.png"}
   },
@@ -93,9 +93,9 @@ var CAFES = [
     lat: null,
     lng: null,
     photos: [
-      {"src":"photos/02_around_1.jpg","cap":"셀프바"},
-      {"src":"photos/02_around_2.jpg","cap":"방음 패널 좌석 공간"},
-      {"src":"photos/02_around_3.jpg","cap":"안마의자"}
+      {"src":"photos/02_around_1.jpg","cap":""},
+      {"src":"photos/02_around_2.jpg","cap":""},
+      {"src":"photos/02_around_3.jpg","cap":""}
     ],
     plan: {"src":"photos/plan_02_around.png"}
   },
@@ -132,9 +132,9 @@ var CAFES = [
     lat: null,
     lng: null,
     photos: [
-      {"src":"photos/03_goyo101_1.jpg","cap":"프린터와 공용 PC"},
-      {"src":"photos/03_goyo101_2.jpg","cap":"충전기·문구 비치대"},
-      {"src":"photos/03_goyo101_3.jpg","cap":"스터디룸"}
+      {"src":"photos/03_goyo101_1.jpg","cap":""},
+      {"src":"photos/03_goyo101_2.jpg","cap":""},
+      {"src":"photos/03_goyo101_3.jpg","cap":""}
     ],
     plan: {"src":"photos/plan_03_goyo101.png"}
   },
@@ -170,8 +170,8 @@ var CAFES = [
     lat: null,
     lng: null,
     photos: [
-      {"src":"photos/04_olla_1.jpg","cap":"음료·휴게 코너"},
-      {"src":"photos/04_olla_2.jpg","cap":"플러스존·프리존 안내"}
+      {"src":"photos/04_olla_1.jpg","cap":""},
+      {"src":"photos/04_olla_2.jpg","cap":""}
     ],
     plan: {"src":"photos/plan_04_olla.png"}
   },
@@ -209,9 +209,9 @@ var CAFES = [
     lat: null,
     lng: null,
     photos: [
-      {"src":"photos/05_concentable_1.jpg","cap":"공용 대형 테이블과 사물함"},
-      {"src":"photos/05_concentable_2.jpg","cap":"스탠드가 놓인 라운지 책상"},
-      {"src":"photos/05_concentable_3.jpg","cap":"카페존과 스낵바"}
+      {"src":"photos/05_concentable_1.jpg","cap":""},
+      {"src":"photos/05_concentable_2.jpg","cap":""},
+      {"src":"photos/05_concentable_3.jpg","cap":""}
     ],
     plan: {"src":"photos/plan_05_consenter.png"}
   },
@@ -247,10 +247,10 @@ var CAFES = [
     lat: null,
     lng: null,
     photos: [
-      {"src":"photos/06_oneul_1.jpg","cap":"입구 옆 휴게 코너"},
-      {"src":"photos/06_oneul_2.jpg","cap":"칸막이 좌석(열람 구역)"},
-      {"src":"photos/06_oneul_3.jpg","cap":"1인 집중 부스"},
-      {"src":"photos/06_oneul_4.jpg","cap":"노트북존 소파 좌석"}
+      {"src":"photos/06_oneul_1.jpg","cap":""},
+      {"src":"photos/06_oneul_2.jpg","cap":""},
+      {"src":"photos/06_oneul_3.jpg","cap":""},
+      {"src":"photos/06_oneul_4.jpg","cap":""}
     ],
     plan: {"src":"photos/plan_06_oneul.png"}
   },
@@ -284,9 +284,9 @@ var CAFES = [
     lat: null,
     lng: null,
     photos: [
-      {"src":"photos/07_dream_1.jpg","cap":"고정석 칸막이 책상"},
-      {"src":"photos/07_dream_2.jpg","cap":"스터디존 전경"},
-      {"src":"photos/07_dream_3.jpg","cap":"휴게실 자판기와 커피머신"}
+      {"src":"photos/07_dream_1.jpg","cap":""},
+      {"src":"photos/07_dream_2.jpg","cap":""},
+      {"src":"photos/07_dream_3.jpg","cap":""}
     ],
     plan: {"src":"photos/plan_07_dream.png"}
   },
@@ -325,11 +325,11 @@ var CAFES = [
     lat: null,
     lng: null,
     photos: [
-      {"src":"photos/08_ephraim_1.jpg","cap":"카페테리아와 스터디룸 입구"},
-      {"src":"photos/08_ephraim_2.jpg","cap":"스터디존 입구 복도"},
-      {"src":"photos/08_ephraim_3.jpg","cap":"카페존 입구와 물품 선반(담요·방석)"},
-      {"src":"photos/08_ephraim_4.jpg","cap":"1인 개인실 내부"},
-      {"src":"photos/08_ephraim_5.jpg","cap":"개인실 줄과 열람석"}
+      {"src":"photos/08_ephraim_1.jpg","cap":""},
+      {"src":"photos/08_ephraim_2.jpg","cap":""},
+      {"src":"photos/08_ephraim_3.jpg","cap":""},
+      {"src":"photos/08_ephraim_4.jpg","cap":""},
+      {"src":"photos/08_ephraim_5.jpg","cap":""}
     ],
     plan: {"src":"photos/plan_08_ebraim.png"}
   },
@@ -364,10 +364,10 @@ var CAFES = [
     lat: null,
     lng: null,
     photos: [
-      {"src":"photos/09_synergy_1.jpg","cap":"휴게 공간(커피머신·충전 거치대·냉장고)"},
-      {"src":"photos/09_synergy_2.jpg","cap":"베란다 테라스 좌석"},
-      {"src":"photos/09_synergy_3.jpg","cap":"입구 복도와 바 테이블"},
-      {"src":"photos/09_synergy_4.jpg","cap":"칸막이 열람석"}
+      {"src":"photos/09_synergy_1.jpg","cap":""},
+      {"src":"photos/09_synergy_2.jpg","cap":""},
+      {"src":"photos/09_synergy_3.jpg","cap":""},
+      {"src":"photos/09_synergy_4.jpg","cap":""}
     ],
     plan: {"src":"photos/plan_09_synergy.png"}
   },
@@ -405,11 +405,11 @@ var CAFES = [
     lat: null,
     lng: null,
     photos: [
-      {"src":"photos/10_plana_1.jpg","cap":"공간별 좌석 안내도"},
-      {"src":"photos/10_plana_2.jpg","cap":"입구 쪽 좌석과 물품 선반"},
-      {"src":"photos/10_plana_3.jpg","cap":"휴게 공간(정수기·음료 냉장고)"},
-      {"src":"photos/10_plana_4.jpg","cap":"베란다 테라스 좌석"},
-      {"src":"photos/10_plana_5.jpg","cap":"칸막이 책상 열람실"}
+      {"src":"photos/10_plana_1.jpg","cap":""},
+      {"src":"photos/10_plana_2.jpg","cap":""},
+      {"src":"photos/10_plana_3.jpg","cap":""},
+      {"src":"photos/10_plana_4.jpg","cap":""},
+      {"src":"photos/10_plana_5.jpg","cap":""}
     ],
     plan: {"src":"photos/plan_10_planA.png"}
   },
@@ -446,11 +446,11 @@ var CAFES = [
     lat: null,
     lng: null,
     photos: [
-      {"src":"photos/11_theoreuda_2.jpg","cap":"열람실 (스탠드·칸막이 책상)"},
-      {"src":"photos/11_theoreuda_3.jpg","cap":"열람실 (좌석 번호 책상)"},
-      {"src":"photos/11_theoreuda_4.jpg","cap":"휴게실"},
-      {"src":"photos/11_theoreuda_5.jpg","cap":"노트북존·프린터"},
-      {"src":"photos/11_theoreuda_6.jpg","cap":"비품 코너(충전기·담요·칸막이)"}
+      {"src":"photos/11_theoreuda_2.jpg","cap":""},
+      {"src":"photos/11_theoreuda_3.jpg","cap":""},
+      {"src":"photos/11_theoreuda_4.jpg","cap":""},
+      {"src":"photos/11_theoreuda_5.jpg","cap":""},
+      {"src":"photos/11_theoreuda_6.jpg","cap":""}
     ],
     plan: {"src":"photos/plan_11_theoreuda.png"}
   },
@@ -485,10 +485,10 @@ var CAFES = [
     lat: null,
     lng: null,
     photos: [
-      {"src":"photos/12_leheim_3.jpg","cap":"휴게 공간(복합기·냉장고·스탠딩 테이블)"},
-      {"src":"photos/12_leheim_4.jpg","cap":"전자레인지 코너"},
-      {"src":"photos/12_leheim_5.jpg","cap":"열람실 (개인석·공용 책상)"},
-      {"src":"photos/12_leheim_6.jpg","cap":"열람실 (넓은 책상·칸막이)"}
+      {"src":"photos/12_leheim_3.jpg","cap":""},
+      {"src":"photos/12_leheim_4.jpg","cap":""},
+      {"src":"photos/12_leheim_5.jpg","cap":""},
+      {"src":"photos/12_leheim_6.jpg","cap":""}
     ],
     plan: {"src":"photos/plan_12_leheim.png"}
   },
@@ -523,9 +523,9 @@ var CAFES = [
     lat: null,
     lng: null,
     photos: [
-      {"src":"photos/13_rodin_1.jpg","cap":"휴게 코너(냉장고·담요·분리수거함)"},
-      {"src":"photos/13_rodin_2.jpg","cap":"개인실과 칸막이 좌석 복도"},
-      {"src":"photos/13_rodin_3.jpg","cap":"라운지 부스와 프라이빗 룸"}
+      {"src":"photos/13_rodin_1.jpg","cap":""},
+      {"src":"photos/13_rodin_2.jpg","cap":""},
+      {"src":"photos/13_rodin_3.jpg","cap":""}
     ],
     plan: {"src":"photos/plan_13_rodin.png"}
   },
@@ -562,11 +562,11 @@ var CAFES = [
     lat: null,
     lng: null,
     photos: [
-      {"src":"photos/14_gonggansaem_1.jpg","cap":"입구와 무인 키오스크"},
-      {"src":"photos/14_gonggansaem_2.jpg","cap":"입구 복도(키오스크·우산꽂이·휴게 테이블)"},
-      {"src":"photos/14_gonggansaem_3.jpg","cap":"휴게 공간(커피머신·정수기·냉장고)"},
-      {"src":"photos/14_gonggansaem_4.jpg","cap":"칸막이 개인석"},
-      {"src":"photos/14_gonggansaem_5.jpg","cap":"커튼 책상과 공용 대형 테이블"}
+      {"src":"photos/14_gonggansaem_1.jpg","cap":""},
+      {"src":"photos/14_gonggansaem_2.jpg","cap":""},
+      {"src":"photos/14_gonggansaem_3.jpg","cap":""},
+      {"src":"photos/14_gonggansaem_4.jpg","cap":""},
+      {"src":"photos/14_gonggansaem_5.jpg","cap":""}
     ],
     plan: {"src":"photos/plan_14_gongganssam.png"}
   }
