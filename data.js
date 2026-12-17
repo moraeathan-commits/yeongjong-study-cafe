@@ -399,7 +399,13 @@ var CAFES = [
     dayPrice: 19000,
     lat: null,
     lng: null,
-    photos: [],
+    photos: [
+      {"src":"photos/10_plana_1.jpg","cap":"공간별 좌석 안내도"},
+      {"src":"photos/10_plana_2.jpg","cap":"입구 쪽 좌석과 물품 선반"},
+      {"src":"photos/10_plana_3.jpg","cap":"휴게 공간(정수기·음료 냉장고)"},
+      {"src":"photos/10_plana_4.jpg","cap":"베란다 테라스 좌석"},
+      {"src":"photos/10_plana_5.jpg","cap":"칸막이 책상 열람실"}
+    ],
     plan: {"src":"photos/plan_10_planA.png"}
   },
   {
