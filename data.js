@@ -538,7 +538,13 @@ var CAFES = [
     dayPrice: 13000,
     lat: null,
     lng: null,
-    photos: [],
+    photos: [
+      {"src":"photos/14_gonggansaem_1.jpg","cap":"입구와 무인 키오스크"},
+      {"src":"photos/14_gonggansaem_2.jpg","cap":"입구 복도(키오스크·우산꽂이·휴게 테이블)"},
+      {"src":"photos/14_gonggansaem_3.jpg","cap":"휴게 공간(커피머신·정수기·냉장고)"},
+      {"src":"photos/14_gonggansaem_4.jpg","cap":"칸막이 개인석"},
+      {"src":"photos/14_gonggansaem_5.jpg","cap":"커튼 책상과 공용 대형 테이블"}
+    ],
     plan: {"src":"photos/plan_14_gongganssam.png"}
   }
 ];
