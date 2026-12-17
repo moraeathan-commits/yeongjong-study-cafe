@@ -91,10 +91,17 @@ details.plan{margin:10px 0}
 .pin .lab{margin-top:3px;background:#fff;color:#141C2B;border-radius:6px;padding:1px 6px;font-size:.74rem;font-weight:700;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 .pin.on .dot{background:#E5484D;transform:rotate(-45deg) scale(1.2)}
 .pin.on{z-index:10}
+.pin .lab{position:relative}.pin.stack .lab{font-size:.7rem}
 @media (max-width:760px){
   .app{grid-template-columns:1fr;grid-template-rows:minmax(260px,45%) minmax(0,1fr)}
   #side{border-left:0;border-top:1px solid var(--line)}
   .top .sub{display:none}
+  /* 모바일: 필터 칩이 옆으로 숨지 않게 줄바꿈 */
+  .top>.rowf{flex-wrap:wrap;overflow-x:visible}
+  .top>.rowf input[type=search]{flex:1 0 120px;max-width:none}
+  .top .sep{display:none}
+  #tagbtns{flex-wrap:wrap;overflow-x:visible;width:100%;gap:6px}
+  #tagbtns .chip{padding:4px 9px;font-size:.8rem}
 }
 @media (prefers-reduced-motion:no-preference){.item{transition:border-color .15s}}
 </style>
@@ -225,27 +232,63 @@ function loadSdk(){
   s.onerror=function(){ msg('<b>지도를 불러오지 못했습니다.</b><br>키가 맞는지, 이 사이트 주소가 카카오 개발자 사이트의 Web 플랫폼에 등록되어 있는지 확인하세요.'); };
   document.head.appendChild(s);
 }
-function cacheGet(){ try{return JSON.parse(localStorage.getItem("ycafe-pos-v1")||"{}")}catch(e){return {}} }
-function cacheSet(o){ try{localStorage.setItem("ycafe-pos-v1",JSON.stringify(o))}catch(e){} }
+/* 영종도 범위: 이 안에 있고 주소에 영종도 동 이름이 있어야 핀으로 인정 (인천 원도심 중구 가게와 헷갈리지 않게) */
+var YJ={s:37.42,n:37.56,w:126.38,e:126.61};
+var YJ_DONG=/운서동|중산동|운남동|운북동|영종동|덕교동|을왕동|남북동|영종구/;
+function inYJ(lat,lng){ return lat>YJ.s && lat<YJ.n && lng>YJ.w && lng<YJ.e; }
+var CACHE_KEY="ycafe-pos-v2";
+function cacheGet(){ try{ localStorage.removeItem("ycafe-pos-v1"); return JSON.parse(localStorage.getItem(CACHE_KEY)||"{}")}catch(e){return {}} }
+function cacheSet(o){ try{localStorage.setItem(CACHE_KEY,JSON.stringify(o))}catch(e){} }
 function streetPart(addr){
-  var a=addr.replace(/인천 영종구|^영종구/,"인천 중구");
+  var a=addr.replace(/인천 중구|^중구/,"인천 영종구");
   if(a.indexOf("인천")!==0) a="인천 "+a;
   var m=a.match(/^(.*?(?:로|길)\s?\d*(?:번길)?\s?\d+(?:-\d+)?)/);
   return m?m[1]:a;
 }
 function findPlace(p,done){
+  function ok(x){ return inYJ(+x.y,+x.x) && YJ_DONG.test((x.road_address_name||"")+" "+(x.address_name||"")+" "+((x.address&&x.address.address_name)||"")); }
   function addr(q,next){
     geocoder.addressSearch(q,function(r,st){
-      if(st===kakao.maps.services.Status.OK && r.length) done(new kakao.maps.LatLng(r[0].y,r[0].x)); else next();
+      var hit=(st===kakao.maps.services.Status.OK)?r.filter(function(x){return inYJ(+x.y,+x.x)})[0]:null;
+      if(hit) done(new kakao.maps.LatLng(hit.y,hit.x),"주소"); else next();
     });
   }
-  places.keywordSearch(p.name,function(r,st){
-    if(st===kakao.maps.services.Status.OK && r.length){
-      var hit=r.filter(function(x){return /중구|영종|운서|하늘/.test((x.road_address_name||"")+(x.address_name||""))})[0];
-      if(hit){ done(new kakao.maps.LatLng(hit.y,hit.x)); return; }
-    }
-    addr(streetPart(p.addr),function(){ addr(p.addr.replace(/인천 영종구|^영종구/,"인천 중구"),function(){ done(null); }); });
-  },{location:new kakao.maps.LatLng(37.505,126.55),radius:20000});
+  function kw(q,next){
+    places.keywordSearch(q,function(r,st){
+      var hit=(st===kakao.maps.services.Status.OK)?r.filter(ok)[0]:null;
+      if(hit) done(new kakao.maps.LatLng(hit.y,hit.x),"이름 검색"); else next();
+    },{location:new kakao.maps.LatLng(37.49,126.52),radius:12000});
+  }
+  var old=p.addr.replace(/인천 영종구|^영종구/,"인천 중구");
+  kw(p.name,function(){ kw("영종 "+p.name,function(){ addr(streetPart(p.addr),function(){ addr(old,function(){ done(null); }); }); }); });
+}
+/* 같은 건물(약 15m 이내)에 있는 핀은 옆으로 벌려서 겹치지 않게 */
+function spread(){
+  var groups=[];
+  DATA.forEach(function(p){
+    var ll=pos[p.no]; if(!ll||!pins[p.no]) return;
+    var g=groups.filter(function(g){return Math.abs(g.lat-ll.getLat())<0.00015 && Math.abs(g.lng-ll.getLng())<0.00015})[0];
+    if(!g){ g={lat:ll.getLat(),lng:ll.getLng(),list:[]}; groups.push(g); }
+    g.list.push(p.no);
+  });
+  groups.forEach(function(g){
+    var n=g.list.length;
+    g.list.forEach(function(no,i){
+      var el=pins[no].getContent();
+      el.style.marginLeft=n>1?((i-(n-1)/2)*40)+"px":"";
+      el.classList.toggle("stack",n>1);
+      el.querySelector(".lab").style.top=n>1?(i*22)+"px":"";
+    });
+  });
+}
+/* 주소창 끝에 ?coords 를 붙여 열면, 지금 찍힌 좌표를 data.js에 붙여 넣을 수 있게 보여 줌 */
+function showCoords(src){
+  var lines=DATA.map(function(p){
+    var ll=pos[p.no];
+    return "no "+p.no+" "+p.name+" ("+(src[p.no]||"못 찾음")+")\n    "+(ll?"lat: "+ll.getLat().toFixed(6)+", lng: "+ll.getLng().toFixed(6)+",":"lat: null, lng: null,   ← 직접 찾아서 넣어 주세요");
+  }).join("\n");
+  msg('<b>현재 지도에 찍힌 좌표</b><br>핀 위치가 맞는지 확인한 뒤, 각 카페 블록의 <code>lat</code>, <code>lng</code> 줄을 아래 값으로 바꾸면 위치가 고정됩니다.<textarea readonly style="width:100%;height:16em;margin-top:10px;font:12px/1.5 monospace">'+esc(lines)+'</textarea><button class="back" id="coordsx" style="margin-top:8px">닫기</button>');
+  $("coordsx").onclick=function(){ $("mapmsg").style.display="none"; };
 }
 function makePin(p){
   var el=document.createElement("div");
@@ -280,17 +323,19 @@ function initMap(){
   }
   kakao.maps.event.addListener(map,"dragend",keepIn);
   kakao.maps.event.addListener(map,"zoom_changed",keepIn);
-  var cache=cacheGet(), i=0;
-  DATA.forEach(function(p){ if(p.lat!=null && p.lng!=null) cache[p.no]=[p.lat,p.lng]; });
+  var cache=cacheGet(), i=0, src={};
   function next(){
-    if(i>=DATA.length){ cacheSet(cache); fit(); renderSide(); return; }
+    if(i>=DATA.length){ cacheSet(cache); spread(); fit(); renderSide(); if(/[?&]coords/.test(location.search)) showCoords(src); return; }
     var p=DATA[i++];
-    function got(ll){
-      if(ll){ pos[p.no]=ll; cache[p.no]=[ll.getLat(),ll.getLng()]; pins[p.no]=makePin(p); pins[p.no].setMap(map); }
+    function got(ll,how){
+      if(ll){ pos[p.no]=ll; src[p.no]=how; if(how!=="고정 좌표") cache[p.no]=[ll.getLat(),ll.getLng()]; pins[p.no]=makePin(p); pins[p.no].setMap(map); }
       else pos[p.no]=false;
       refreshPins(); next();
     }
-    if(cache[p.no]) got(new kakao.maps.LatLng(cache[p.no][0],cache[p.no][1])); else findPlace(p,got);
+    var c=cache[p.no];
+    if(p.lat!=null && p.lng!=null) got(new kakao.maps.LatLng(p.lat,p.lng),"고정 좌표");
+    else if(c && inYJ(c[0],c[1])) got(new kakao.maps.LatLng(c[0],c[1]),"저장된 검색 결과");
+    else findPlace(p,got);
   }
   next();
 }
