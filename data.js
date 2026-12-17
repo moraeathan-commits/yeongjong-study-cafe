@@ -485,7 +485,14 @@ var CAFES = [
     dayPrice: 15000,
     lat: null,
     lng: null,
-    photos: [],
+    photos: [
+      {"src":"photos/12_leheim_1.jpg","cap":"무인 키오스크(결제·입퇴실)"},
+      {"src":"photos/12_leheim_2.jpg","cap":"피난안내도"},
+      {"src":"photos/12_leheim_3.jpg","cap":"휴게 공간(복합기·냉장고·스탠딩 테이블)"},
+      {"src":"photos/12_leheim_4.jpg","cap":"전자레인지 코너"},
+      {"src":"photos/12_leheim_5.jpg","cap":"열람실 (개인석·공용 책상)"},
+      {"src":"photos/12_leheim_6.jpg","cap":"열람실 (넓은 책상·칸막이)"}
+    ],
     plan: {"src":"photos/plan_12_leheim.png"}
   },
   {
