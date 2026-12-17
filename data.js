@@ -240,7 +240,8 @@ var CAFES = [
     dayPrice: 10000,
     lat: null,
     lng: null,
-    photos: []
+    photos: [],
+    plan: {"src":"photos/plan_06_oneul.png"}
   },
   {
     no: 7,
