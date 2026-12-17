@@ -527,7 +527,8 @@ var CAFES = [
     lng: null,
     photos: [
       {"src":"photos/13_rodin_1.jpg","cap":"휴게 코너(냉장고·담요·분리수거함)"},
-      {"src":"photos/13_rodin_2.jpg","cap":"개인실과 칸막이 좌석 복도"}
+      {"src":"photos/13_rodin_2.jpg","cap":"개인실과 칸막이 좌석 복도"},
+      {"src":"photos/13_rodin_3.jpg","cap":"라운지 부스와 프라이빗 룸"}
     ],
     plan: {"src":"photos/plan_13_rodin.png"}
   },
