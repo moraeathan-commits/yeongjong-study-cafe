@@ -206,7 +206,8 @@ var CAFES = [
     dayPrice: 9000,
     lat: null,
     lng: null,
-    photos: []
+    photos: [],
+    plan: {"src":"photos/plan_05_consenter.png"}
   },
   {
     no: 6,
@@ -270,7 +271,8 @@ var CAFES = [
     dayPrice: 12200,
     lat: null,
     lng: null,
-    photos: []
+    photos: [],
+    plan: {"src":"photos/plan_07_dream.png"}
   },
   {
     no: 8,
