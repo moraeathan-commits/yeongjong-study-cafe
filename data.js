@@ -445,7 +445,14 @@ var CAFES = [
     dayPrice: 16000,
     lat: null,
     lng: null,
-    photos: [],
+    photos: [
+      {"src":"photos/11_theoreuda_1.jpg","cap":"입구"},
+      {"src":"photos/11_theoreuda_2.jpg","cap":"열람실 (스탠드·칸막이 책상)"},
+      {"src":"photos/11_theoreuda_3.jpg","cap":"열람실 (좌석 번호 책상)"},
+      {"src":"photos/11_theoreuda_4.jpg","cap":"휴게실"},
+      {"src":"photos/11_theoreuda_5.jpg","cap":"노트북존·프린터"},
+      {"src":"photos/11_theoreuda_6.jpg","cap":"비품 코너(충전기·담요·칸막이)"}
+    ],
     plan: {"src":"photos/plan_11_theoreuda.png"}
   },
   {
