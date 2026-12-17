@@ -311,8 +311,19 @@ function fit(){
   visible().forEach(function(p){ if(pos[p.no]){ b.extend(pos[p.no]); n++; } });
   if(n) map.setBounds(b,60,60,60,60);
 }
+/* 지도를 영종도 안에서만 보이게: 너무 멀리 축소하지 못하게 하고, 영종도 밖으로 끌면 되돌림 */
+var VIEW={s:37.445,n:37.535,w:126.41,e:126.59, maxLevel:9};
+function lockToYJ(){
+  map.setMaxLevel(VIEW.maxLevel);
+  kakao.maps.event.addListener(map,"idle",function(){
+    var c=map.getCenter(), lat=c.getLat(), lng=c.getLng();
+    var la=Math.min(VIEW.n,Math.max(VIEW.s,lat)), ln=Math.min(VIEW.e,Math.max(VIEW.w,lng));
+    if(la!==lat || ln!==lng) map.panTo(new kakao.maps.LatLng(la,ln));
+  });
+}
 function initMap(){
-  map=new kakao.maps.Map($("map"),{center:new kakao.maps.LatLng(37.505,126.55),level:8});
+  map=new kakao.maps.Map($("map"),{center:new kakao.maps.LatLng(37.49,126.52),level:8});
+  lockToYJ();
   geocoder=new kakao.maps.services.Geocoder(); places=new kakao.maps.services.Places();
   var cache=cacheGet(), i=0, src={};
   function next(){
