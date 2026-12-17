@@ -123,8 +123,41 @@ details.plan{margin:10px 0}
 .psum{margin:0;font-size:.88rem;font-weight:700;color:var(--accent)}
 .phint{margin:0;font-size:.82rem;color:var(--muted)}
 .preset{align-self:flex-start;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:4px 10px;font-size:.82rem}
-#compare{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--muted)}
-#compare h2{margin:0 0 6px;color:var(--ink);font-size:1.1rem}
+#compare{flex:1;min-height:0;overflow-y:auto;padding:18px 16px 32px}
+.cmpin{max-width:980px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.cmpin>*{min-width:0}
+.cmphead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.cmphead h2{margin:0;font-size:1.25rem}
+.cmphead p{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+.cmpreset{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;font-size:.86rem;flex:none}
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pick{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px;align-content:start;min-width:0}
+.pick .lbl{font-size:.76rem;color:var(--muted);margin:0}
+.pick select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 8px;width:100%;min-width:0}
+.pick .ph2{aspect-ratio:4/3;width:100%;border-radius:8px;overflow:hidden;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.84rem}
+.pick .ph2 img{width:100%;height:100%;object-fit:cover;display:block}
+.pick h3{margin:0;font-size:1rem;line-height:1.35;overflow-wrap:anywhere}
+.pick .reg{font-size:.82rem;color:var(--muted);margin:0}
+.cmpmsg{margin:0;padding:22px 12px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:12px}
+.cmptool{display:flex;align-items:center;gap:8px}
+.cmptool label{display:flex;align-items:center;gap:8px;font-size:.92rem;cursor:pointer}
+.cmptool input{width:17px;height:17px;accent-color:var(--accent);margin:0}
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table.cmp{border-collapse:collapse;width:100%;min-width:330px;table-layout:fixed;font-size:.9rem}
+table.cmp col.c0{width:25%}
+table.cmp th,table.cmp td{padding:8px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+table.cmp thead th{border-top:0;background:var(--bg);font-size:.86rem}
+table.cmp tbody th[scope=row]{font-weight:500;color:var(--muted)}
+table.cmp tr.sec th{background:var(--accent-soft);color:var(--accent);font-size:.84rem;letter-spacing:.02em;border-top:1px solid var(--line)}
+table.cmp td .n{display:block;font-size:.74rem;color:var(--muted);margin-top:1px}
+.pv{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+.low{color:var(--accent);font-weight:700}
+.ns{color:var(--muted)}
+.unk{display:inline-block;font-size:.76rem;padding:0 8px;border-radius:999px;background:var(--warn-bg);color:var(--warn)}
+.yes{color:var(--good);font-weight:700}
+.no{color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:760px){ table.cmp{font-size:.84rem}table.cmp th,table.cmp td{padding:7px 6px}.picks{gap:8px}.pick{padding:8px}.cmphead{flex-wrap:wrap} }
 @media (max-width:760px){
   .ddrow{position:relative;width:100%}
   .dd{position:static}
@@ -156,7 +189,13 @@ details.plan{margin:10px 0}
   <div id="mapwrap"><div id="map"></div><div id="mapmsg"><div id="mapmsgbody"></div></div></div>
   <aside id="side" aria-label="스터디카페 목록"></aside>
 </div>
-<section id="compare" hidden><div><h2>공간 비교</h2><p>준비 중입니다.</p></div></section>
+<section id="compare" hidden aria-label="공간 비교">
+  <div class="cmpin">
+    <div class="cmphead"><div><h2>공간 비교</h2><p>비교하고 싶은 스터디카페 두 곳을 선택하세요.</p></div><button class="cmpreset" id="cmpreset">초기화</button></div>
+    <div class="picks" id="cmppick"></div>
+    <div id="cmpres"></div>
+  </div>
+</section>
 <div id="lb" role="dialog" aria-label="사진 크게 보기"><button id="lbx">닫기</button><img id="lbi" alt=""><p id="lbc"></p></div>
 
 <script>
@@ -212,7 +251,7 @@ function buildFilters(){
 
 /* ----- 요금 데이터 해석: data.js의 요금 줄(문자열)에서 이용권별 가격을 뽑음. 고정석·사물함·스터디룸 줄은 제외 ----- */
 function parsePrices(lines){
-  var out={day:{},pack:{},period:{}};
+  var out={day:{},pack:{},period:{},notes:{day:{},pack:{},period:{}},alt:{period:{}},has:{day:false,pack:false,period:false}};
   lines.forEach(function(line){
     var i=line.indexOf(": "); if(i<0) return;
     var head=line.slice(0,i), body=line.slice(i+2), kind=null;
@@ -220,14 +259,22 @@ function parsePrices(lines){
     else if(/^(시간권|충전권|정액권|시간제|시간 충전권)/.test(head)) kind="pack";
     else if(/^(기간권|기간 이용권|기간제|자유석 기간권)/.test(head)) kind="period";
     if(!kind || /고정|지정|전용|사물함|스터디룸|락커/.test(head)) return;
-    if(kind==="period"){ var m=head.match(/1일\s*(\d+)시간/); if(m && +m[1]<12) return; }
-    body=body.replace(/\([^)]*\)/g,"");
-    var re=/(\d+)\s*(시간|주|일)\s*([\d,]+)원/g, r;
+    var cond=false, note="";
+    if(kind==="period"){ var m=head.match(/1일\s*(\d+)시간/); if(m && +m[1]<12) return; if(m){ cond=true; note="1일 "+m[1]+"시간 이용"; } }
+    body=body.split(" / ")[0];
+    body=body.replace(/(\d+(?:시간|주|일))\(([^)]*)\)/g,"$1[$2]").replace(/\([^)]*\)/g,"");
+    out.has[kind]=true;
+    var alt=/(\d+)\s*주\s*\+\s*사물함\s*([\d,]+)원/g, am;
+    while((am=alt.exec(body))){ if(kind==="period") out.alt.period[+am[1]]="사물함 포함 상품만 있음 ("+am[2]+"원)"; }
+    var re=/(\d+)\s*(시간|주|일)\s*(?:\[([^\]]*)\])?\s*([\d,]+)원/g, r;
     while((r=re.exec(body))){
-      var n=+r[1], u=r[2], price=+r[3].replace(/,/g,""), key;
+      var n=+r[1], u=r[2], price=+r[4].replace(/,/g,""), key;
       if(kind==="period"){ if(u==="주") key=n; else if(u==="일" && n%7===0) key=n/7; else continue; }
       else { if(u!=="시간") continue; key=n; }
-      if(out[kind][key]==null || price<out[kind][key]) out[kind][key]=price;
+      if(out[kind][key]==null || price<out[kind][key]){
+        out[kind][key]=price;
+        out.notes[kind][key]={cond:cond,txt:[note, r[3]?"사용기간 "+r[3]:""].filter(Boolean).join(" · ")};
+      }
     }
   });
   return out;
@@ -495,6 +542,8 @@ document.addEventListener("click",function(e){
     if(pr2.dur!==d){ pr2.dur=d; pr2.max=T.max; }
     updateDD(); applyFilters();
   }
+  else if(b.dataset.cmptab){ cmp.ptype=b.dataset.cmptab; renderCmpRes(); }
+  else if(b.id==="cmpreset"){ cmp={a:null,b:null,ptype:"day",diff:false}; renderCompare(); }
   else if(b.id==="preset"){ state.price={type:null,dur:null,max:null}; updateDD(); applyFilters(); }
   else if(b.dataset.no){select(+b.dataset.no)}
   else if(b.dataset.back){state.sel=null;renderSide();refreshPins();if(map)fit();}
@@ -507,10 +556,115 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape" && state.op
 document.addEventListener("change",function(e){
   var c=e.target; if(c.dataset && c.dataset.ck){ state.tags[c.dataset.ck]=c.checked; updateDD(); applyFilters(); }
   else if(c.id==="prng"){ applyFilters(); }
+  else if(c.id==="cmpA"||c.id==="cmpB"){ cmp[c.id==='cmpA'?'a':'b']=c.value?+c.value:null; renderCompare(); }
+  else if(c.id==="cmpdiff"){ cmp.diff=c.checked; renderCmpRes(); }
 });
 document.addEventListener("input",function(e){
   if(e.target.id==="prng"){ state.price.max=+e.target.value; $("pmaxv").textContent=won(state.price.max)+" 이하"; $("psum").textContent=PTYPES[state.price.type].label+" · "+state.price.dur+PTYPES[state.price.type].unit+" · "+won(state.price.max)+" 이하"; applyFilters(false); }
 });
+
+/* ========== 공간 비교 ========== */
+var cmp={a:null,b:null,ptype:"day",diff:false};
+var CMP_SEATS=["칸막이 책상","스터디룸"], CMP_FACS=["프린터","안마의자","사물함"];
+function cmpState(p,name){ if(p.tags.indexOf(name)>=0) return "yes"; if(p.absent && p.absent.indexOf(name)>=0) return "no"; return "unk"; }
+function cmpFlag(v){
+  return v==="yes"?'<span class="yes">✓ 있음</span>':v==="no"?'<span class="no">— 없음</span>':'<span class="unk">미확인</span>';
+}
+function cmpPriceCell(p,type,k){
+  var px=p.px;
+  if(!px.has[type]) return {html:'<span class="unk">미확인</span>',key:null};
+  var v=px[type][k];
+  if(v==null){
+    var alt=type==="period"?px.alt.period[k]:null;
+    return {html:'<span class="ns">미판매</span>'+(alt?'<span class="n">'+esc(alt)+'</span>':''),key:"ns"};
+  }
+  var n=px.notes[type][k];
+  var noteHtml=(n&&n.txt?'<span class="n">'+esc(n.txt)+'</span>':'');
+  return {html:'<span class="pv">'+won(v)+'</span>'+noteHtml,low:'<span class="pv low">'+won(v)+'</span><span class="vh"> (더 저렴)</span>'+noteHtml,key:v+"|"+(n&&n.cond?n.txt:""),val:v,cond:!!(n&&n.cond)};
+}
+function cmpRows(A,B){
+  var rows=[];
+  function sec(t){ rows.push({sec:t}); }
+  function text(label,fa,fb,val){
+    var a=val(A), b=val(B);
+    if(!a && !b) return;
+    rows.push({label:label,a:a?esc(a):'<span class="unk">미확인</span>',b:b?esc(b):'<span class="unk">미확인</span>',same:!!(a&&b&&a===b)});
+  }
+  sec("기본 정보");
+  text("주소",0,0,function(p){return p.addr});
+  sec("이용 요금");
+  rows.push({tabs:true});
+  var T=PTYPES[cmp.ptype], keys={};
+  [A,B].forEach(function(p){ Object.keys(p.px[cmp.ptype]).forEach(function(k){keys[k]=1}); });
+  var ks=Object.keys(keys).map(Number).sort(function(x,y){return x-y});
+  if(!ks.length) rows.push({note:"두 곳 모두 이 이용권의 요금 정보가 확인되지 않았습니다."});
+  ks.forEach(function(k){
+    var a=cmpPriceCell(A,cmp.ptype,k), b=cmpPriceCell(B,cmp.ptype,k);
+    var ca=a.html, cb=b.html, same=false;
+    if(a.val!=null && b.val!=null){
+      same = a.key===b.key;
+      if(a.val!==b.val && !a.cond && !b.cond){ if(a.val<b.val) ca=a.low; else cb=b.low; }
+    } else if(a.key==="ns" && b.key==="ns") same=true;
+    rows.push({label:k+T.unit,a:ca,b:cb,same:same});
+  });
+  sec("이용 조건");
+  text("운영 시간",0,0,function(p){return p.hours});
+  (function(){
+    function v(p){ return p.h24===true?"yes":p.h24===false?"no":"unk"; }
+    var a=v(A), b=v(B);
+    rows.push({label:"24시간 운영",a:a==="yes"?'<span class="yes">✓ 예</span>':a==="no"?'<span class="no">— 아니오</span>':'<span class="unk">미확인</span>',
+      b:b==="yes"?'<span class="yes">✓ 예</span>':b==="no"?'<span class="no">— 아니오</span>':'<span class="unk">미확인</span>',same:a===b&&a!=="unk"});
+  })();
+  sec("좌석 유형");
+  CMP_SEATS.forEach(function(n){ var a=cmpState(A,n), b=cmpState(B,n); rows.push({label:n,a:cmpFlag(a),b:cmpFlag(b),same:a===b&&a!=="unk"}); });
+  sec("시설");
+  CMP_FACS.forEach(function(n){ var a=cmpState(A,n), b=cmpState(B,n); rows.push({label:n,a:cmpFlag(a),b:cmpFlag(b),same:a===b&&a!=="unk"}); });
+  sec("공간 특징");
+  text("한줄 평",0,0,function(p){return p.summary});
+  text("학습 환경·좌석 배치",0,0,function(p){return p.env});
+  text("기타 현장 조사",0,0,function(p){return p.extra});
+  return rows;
+}
+function cmpPickHtml(side,p,otherNo){
+  var opts='<option value="">스터디카페를 선택하세요</option>'+DATA.map(function(c){
+    return '<option value="'+c.no+'"'+(p&&p.no===c.no?' selected':'')+(c.no===otherNo?' disabled':'')+'>'+esc(c.name)+'</option>';
+  }).join("");
+  var photo=p&&p.photos.length?'<img src="'+esc(p.photos[0].src)+'" alt="'+esc(p.name)+' 대표 사진" loading="lazy">':(p?'사진 없음':'장소를 선택하면 대표 사진이 표시됩니다');
+  return '<div class="pick"><p class="lbl">'+(side==="a"?"첫 번째 공간":"두 번째 공간")+'</p>'+
+    '<select id="cmp'+side.toUpperCase()+'" aria-label="'+(side==="a"?"첫 번째":"두 번째")+' 공간 선택">'+opts+'</select>'+
+    '<div class="ph2">'+photo+'</div>'+
+    (p?'<h3>'+esc(p.name)+'</h3><p class="reg">'+esc(p.area)+'</p>':'<h3 class="ns">선택된 장소 없음</h3>')+'</div>';
+}
+function renderCmpPick(){
+  var A=cmp.a?byNo(cmp.a):null, B=cmp.b?byNo(cmp.b):null;
+  $("cmppick").innerHTML=cmpPickHtml("a",A,cmp.b)+cmpPickHtml("b",B,cmp.a);
+}
+function renderCmpRes(){
+  var el=$("cmpres");
+  if(!cmp.a||!cmp.b){ el.innerHTML='<p class="cmpmsg">비교할 두 장소를 선택해 주세요.</p>'; return; }
+  var A=byNo(cmp.a), B=byNo(cmp.b), rows=cmpRows(A,B), out=[], pend=null, shown=0;
+  rows.forEach(function(r){
+    if(r.sec){ pend=r; return; }
+    if(r.tabs){ if(pend){ out.push(pend); pend=null; } out.push(r); return; }
+    if(cmp.diff && r.same) return;
+    if(pend){ out.push(pend); pend=null; }
+    out.push(r); shown++;
+  });
+  /* 요금 탭 행은 이용 요금 구역 안에 항상 둔다 */
+  var h='<div class="cmptool"><label><input type="checkbox" id="cmpdiff"'+(cmp.diff?' checked':'')+'> 차이점만 보기</label></div>'+
+   '<div class="tblw"><table class="cmp"><colgroup><col class="c0"><col><col></colgroup><thead><tr><th scope="col">비교 항목</th><th scope="col">'+esc(A.name)+'</th><th scope="col">'+esc(B.name)+'</th></tr></thead><tbody>';
+  out.forEach(function(r){
+    if(r.sec) h+='<tr class="sec"><th colspan="3" scope="colgroup">'+r.sec+'</th></tr>';
+    else if(r.tabs) h+='<tr><td colspan="3"><div class="seg" role="group" aria-label="이용권 종류">'+Object.keys(PTYPES).map(function(k){return '<button data-cmptab="'+k+'" aria-pressed="'+(cmp.ptype===k)+'">'+PTYPES[k].label+'</button>'}).join("")+'</div></td></tr>';
+    else if(r.note) h+='<tr><td colspan="3" class="ns">'+r.note+'</td></tr>';
+    else h+='<tr><th scope="row">'+esc(r.label)+'</th><td>'+r.a+'</td><td>'+r.b+'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  if(cmp.diff && !shown) h+='<p class="cmpmsg">선택한 두 곳은 표시할 차이점이 없습니다.</p>';
+  el.innerHTML=h;
+}
+function renderCompare(){ renderCmpPick(); renderCmpRes(); }
+
 /* 상단 메뉴: 공간 탐색 / 공간 비교 */
 function setView(v){
   state.view=v; state.open=null; updateDD();
@@ -521,7 +675,7 @@ function setView(v){
   if(v==="explore" && map){ setTimeout(function(){ map.relayout(); },0); }
 }
 $("q").addEventListener("input",function(e){state.q=e.target.value;state.sel=null;renderSide();if(map)refreshPins();});
-buildFilters();buildDD();renderSide();loadSdk();
+buildFilters();buildDD();renderCompare();renderSide();loadSdk();
 </script>
 </body>
 </html>
