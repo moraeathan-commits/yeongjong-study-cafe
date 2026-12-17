@@ -92,7 +92,43 @@ details.plan{margin:10px 0}
 .pin.on .dot{background:#E5484D;transform:rotate(-45deg) scale(1.2)}
 .pin.on{z-index:10}
 .pin .lab{position:relative}.pin.stack .lab{font-size:.7rem}
+[hidden]{display:none!important}
+.head{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap}
+.nav{display:flex;gap:2px}
+.nav button{border:0;background:none;color:var(--muted);padding:6px 10px;font-weight:500;font-size:.95rem;border-bottom:2px solid transparent;border-radius:0}
+.nav button[aria-current=page]{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
+.rowf.main{overflow:visible;flex-wrap:wrap}
+.ddrow{display:flex;gap:8px;align-items:center}
+.dd{position:relative}
+.ddbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 11px;font-size:.88rem;white-space:nowrap}
+.ddbtn.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);font-weight:700}
+.ddbtn[aria-expanded=true]{border-color:var(--accent)}
+.ddbtn .cnt{font:700 .74rem var(--font-num)}
+.chev{width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);flex:none}
+.ddbtn[aria-expanded=true] .chev{transform:rotate(-135deg) translate(-1px,-1px)}
+.ddp{position:absolute;top:calc(100% + 6px);left:0;z-index:30;width:max-content;min-width:200px;max-width:min(340px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.18);display:grid;gap:10px}
+.dd:last-child .ddp{left:auto;right:0}
+.ck{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:.92rem;cursor:pointer}
+.ck input{width:17px;height:17px;accent-color:var(--accent);margin:0}
+.seg{display:flex;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{flex:1;border:0;border-left:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 4px;font-size:.84rem;white-space:nowrap}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.sub2{font-size:.76rem;color:var(--muted);margin:0 0 4px}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}
+.chips2 .chip{padding:4px 10px}
+.rng{width:100%;accent-color:var(--accent);margin:2px 0}
+.rngv{display:flex;justify-content:space-between;font-size:.84rem;color:var(--muted)}
+.rngv b{color:var(--ink);font-family:var(--font-num);font-variant-numeric:tabular-nums}
+.psum{margin:0;font-size:.88rem;font-weight:700;color:var(--accent)}
+.phint{margin:0;font-size:.82rem;color:var(--muted)}
+.preset{align-self:flex-start;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:4px 10px;font-size:.82rem}
+#compare{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--muted)}
+#compare h2{margin:0 0 6px;color:var(--ink);font-size:1.1rem}
 @media (max-width:760px){
+  .ddrow{position:relative;width:100%}
+  .dd{position:static}
+  .ddp,.dd:last-child .ddp{left:0;right:0;width:auto;max-width:none}
   .app{grid-template-columns:1fr;grid-template-rows:minmax(260px,45%) minmax(0,1fr)}
   #side{border-left:0;border-top:1px solid var(--line)}
   .top .sub{display:none}
@@ -100,24 +136,27 @@ details.plan{margin:10px 0}
   .top>.rowf{flex-wrap:wrap;overflow-x:visible}
   .top>.rowf input[type=search]{flex:1 0 120px;max-width:none}
   .top .sep{display:none}
-  #tagbtns{flex-wrap:wrap;overflow-x:visible;width:100%;gap:6px}
-  #tagbtns .chip{padding:4px 9px;font-size:.8rem}
 }
 @media (prefers-reduced-motion:no-preference){.item{transition:border-color .15s}}
 </style>
 </head>
 <body>
 <div class="top">
-  <h1>영종 스터디카페 지도<span class="sub">운서·하늘도시 14곳 현장 조사</span></h1>
-  <div class="rowf">
+  <div class="head">
+    <h1>영종 스터디카페 지도<span class="sub">운서·하늘도시 14곳 현장 조사</span></h1>
+    <nav class="nav" aria-label="메뉴"><button data-view="explore" aria-current="page">공간 탐색</button><button data-view="compare">공간 비교</button></nav>
+  </div>
+  <div class="rowf main" id="filters">
     <input type="search" id="q" placeholder="이름이나 주소 검색" aria-label="검색">
-    <span id="areas" class="rowf"></span><span class="sep"></span><span id="tagbtns" class="rowf"></span>
+    <span id="areas" class="rowf"></span><span class="sep"></span>
+    <div class="ddrow" id="ddrow"></div>
   </div>
 </div>
 <div class="app">
   <div id="mapwrap"><div id="map"></div><div id="mapmsg"><div id="mapmsgbody"></div></div></div>
   <aside id="side" aria-label="스터디카페 목록"></aside>
 </div>
+<section id="compare" hidden><div><h2>공간 비교</h2><p>준비 중입니다.</p></div></section>
 <div id="lb" role="dialog" aria-label="사진 크게 보기"><button id="lbx">닫기</button><img id="lbi" alt=""><p id="lbc"></p></div>
 
 <script>
@@ -135,14 +174,14 @@ var DATA = CAFES.map(function(c){
   if(/칸막이|파티션|커튼 책상|개인실/.test(c.facilities+" "+c.env+" "+c.price.join(" "))) tags.push("칸막이 책상");
   var o={}; for(var k in c) o[k]=c[k];
   o.noiseLabel=c.noise; o.noise=c.noise==="매우 조용"?1:c.noise==="조용"?2:3; o.tags=tags;
-  o.photos=c.photos||[];o.plan=c.plan||null;
+  o.photos=c.photos||[];o.plan=c.plan||null; o.px=parsePrices(c.price);
   return o;
 });
 
 
 /* ========== 화면 ========== */
-var TAGS = ["24시간","프린터","안마의자","사물함","스터디룸","칸막이 책상"];
-var state = {area:"전체", tags:{}, q:"", sel:null};
+var FAC = ["24시간","프린터","안마의자","사물함"], SEAT = ["칸막이 책상","스터디룸"];
+var state = {area:"전체", tags:{}, q:"", sel:null, view:"explore", open:null, price:{type:null,dur:null,max:null}};
 var $ = function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function nlabel(n){return n===1?"매우 조용":n===2?"조용":"보통"}
@@ -161,14 +200,89 @@ function visible(){
     if(state.area!=="전체" && p.area!==state.area) return false;
     for(var t in state.tags){ if(state.tags[t] && p.tags.indexOf(t)<0) return false; }
     if(q && (p.name+" "+p.addr).toLowerCase().indexOf(q)<0) return false;
+    var pr=state.price;
+    if(pr.type && pr.dur){ var v=p.px[pr.type][pr.dur]; if(v==null || v>pr.max) return false; }
     return true;
   });
 }
 function buildFilters(){
   $("areas").innerHTML=["전체","운서","하늘도시"].map(function(a){
     return '<button class="chip" data-area="'+a+'" aria-pressed="'+(state.area===a)+'">'+a+'</button>';}).join("");
-  $("tagbtns").innerHTML=TAGS.map(function(t){
-    return '<button class="chip" data-tag="'+t+'" aria-pressed="'+(!!state.tags[t])+'">'+t+'</button>';}).join("");
+}
+
+/* ----- 요금 데이터 해석: data.js의 요금 줄(문자열)에서 이용권별 가격을 뽑음. 고정석·사물함·스터디룸 줄은 제외 ----- */
+function parsePrices(lines){
+  var out={day:{},pack:{},period:{}};
+  lines.forEach(function(line){
+    var i=line.indexOf(": "); if(i<0) return;
+    var head=line.slice(0,i), body=line.slice(i+2), kind=null;
+    if(/^(당일권|1회권|1회 시간권|일회 이용권|일일권|일일 시간권|일일 이용권)/.test(head)) kind="day";
+    else if(/^(시간권|충전권|정액권|시간제|시간 충전권)/.test(head)) kind="pack";
+    else if(/^(기간권|기간 이용권|기간제|자유석 기간권)/.test(head)) kind="period";
+    if(!kind || /고정|지정|전용|사물함|스터디룸|락커/.test(head)) return;
+    if(kind==="period"){ var m=head.match(/1일\s*(\d+)시간/); if(m && +m[1]<12) return; }
+    body=body.replace(/\([^)]*\)/g,"");
+    var re=/(\d+)\s*(시간|주|일)\s*([\d,]+)원/g, r;
+    while((r=re.exec(body))){
+      var n=+r[1], u=r[2], price=+r[3].replace(/,/g,""), key;
+      if(kind==="period"){ if(u==="주") key=n; else if(u==="일" && n%7===0) key=n/7; else continue; }
+      else { if(u!=="시간") continue; key=n; }
+      if(out[kind][key]==null || price<out[kind][key]) out[kind][key]=price;
+    }
+  });
+  return out;
+}
+var PTYPES={
+  day:{label:"당일 시간권",unit:"시간",opts:[2,4,6,8,10,12],max:20000,step:500},
+  pack:{label:"정액 시간권",unit:"시간",opts:[20,30,50,100,200],max:300000,step:5000},
+  period:{label:"기간권",unit:"주",opts:[1,2,4,8],max:400000,step:10000}
+};
+function won(n){return n.toLocaleString("ko-KR")+"원"}
+function priceActive(){return !!(state.price.type&&state.price.dur)}
+
+/* ----- 드롭다운 필터 (이용 요금 / 좌석 유형 / 시설) ----- */
+function ddHtml(id,label,inner){
+  return '<div class="dd" data-dd="'+id+'"><button class="ddbtn" data-ddbtn="'+id+'" aria-expanded="false" aria-haspopup="true">'+label+'<span class="cnt"></span><span class="chev" aria-hidden="true"></span></button><div class="ddp" role="group" aria-label="'+label+'" hidden>'+inner+'</div></div>';
+}
+function ckHtml(list){
+  return list.map(function(t){return '<label class="ck"><input type="checkbox" data-ck="'+t+'"> '+t+'</label>'}).join("");
+}
+function buildDD(){
+  var price='<div><p class="sub2">① 이용권 종류</p><div class="seg" id="ptypes">'+Object.keys(PTYPES).map(function(k){return '<button data-ptype="'+k+'" aria-pressed="false">'+PTYPES[k].label+'</button>'}).join("")+'</div></div>'+
+    '<div id="pdurw" hidden><p class="sub2">② 이용 시간·기간</p><div class="chips2" id="pdurs"></div></div>'+
+    '<div id="pmaxw" hidden><p class="sub2">③ 최대 이용 요금</p><input type="range" class="rng" id="prng" min="0" aria-label="최대 이용 요금"><div class="rngv"><span>0원</span><b id="pmaxv"></b></div></div>'+
+    '<p class="phint" id="phint">이용권 종류와 시간(기간)을 고르면 요금 필터가 적용됩니다.</p><p class="psum" id="psum" hidden></p><button class="preset" id="preset" hidden>요금 초기화</button>';
+  $("ddrow").innerHTML=ddHtml("price","이용 요금",price)+ddHtml("seat","좌석 유형",ckHtml(SEAT))+ddHtml("fac","시설",ckHtml(FAC));
+  updateDD();
+}
+function updateDD(){
+  var pr=state.price, T=pr.type?PTYPES[pr.type]:null;
+  document.querySelectorAll("[data-ddbtn]").forEach(function(b){
+    var id=b.dataset.ddbtn, open=state.open===id, n=0, on=false;
+    if(id==="seat") n=SEAT.filter(function(t){return state.tags[t]}).length;
+    if(id==="fac") n=FAC.filter(function(t){return state.tags[t]}).length;
+    on = id==="price" ? priceActive() : n>0;
+    b.setAttribute("aria-expanded",open); b.classList.toggle("on",on);
+    b.querySelector(".cnt").textContent = (id!=="price"&&n)?n:"";
+    b.parentNode.querySelector(".ddp").hidden=!open;
+  });
+  document.querySelectorAll("[data-ck]").forEach(function(c){ c.checked=!!state.tags[c.dataset.ck]; });
+  document.querySelectorAll("[data-ptype]").forEach(function(b){ b.setAttribute("aria-pressed",pr.type===b.dataset.ptype); });
+  $("pdurw").hidden=!T;
+  if(T){
+    $("pdurs").innerHTML=T.opts.map(function(o){return '<button class="chip" data-pdur="'+o+'" aria-pressed="'+(pr.dur===o)+'">'+o+T.unit+'</button>'}).join("");
+  }
+  $("pmaxw").hidden=!priceActive();
+  if(priceActive()){
+    var r=$("prng"); r.max=T.max; r.step=T.step; r.value=pr.max; $("pmaxv").textContent=won(pr.max)+" 이하";
+  }
+  $("phint").hidden=priceActive(); $("preset").hidden=!pr.type;
+  $("psum").hidden=!priceActive();
+  if(priceActive()) $("psum").textContent=T.label+" · "+pr.dur+T.unit+" · "+won(pr.max)+" 이하";
+}
+function applyFilters(fitMap){
+  state.sel=null; renderSide();
+  if(map){ refreshPins(); if(fitMap!==false) fit(); }
 }
 function badge(p){return '<span class="badge'+(p.area==="하늘도시"?' sky':'')+'">'+p.no+'</span>'}
 function listHtml(list){
@@ -369,12 +483,45 @@ document.addEventListener("click",function(e){
   var b=e.target.closest("button"); if(!b) return;
   if(b.dataset.photo){ $("lbi").src=b.dataset.photo; $("lbc").textContent=b.dataset.cap||""; $("lb").style.display="flex"; return; }
   if(b.dataset.area){state.area=b.dataset.area;state.sel=null;buildFilters();renderSide();if(map){refreshPins();fit();}}
-  else if(b.dataset.tag){state.tags[b.dataset.tag]=!state.tags[b.dataset.tag];state.sel=null;buildFilters();renderSide();if(map){refreshPins();fit();}}
+  else if(b.dataset.view){ setView(b.dataset.view); }
+  else if(b.dataset.ddbtn){ state.open = state.open===b.dataset.ddbtn ? null : b.dataset.ddbtn; updateDD(); }
+  else if(b.dataset.ptype){
+    var t=b.dataset.ptype, pr=state.price;
+    if(pr.type!==t){ pr.type=t; pr.dur=null; pr.max=null; }
+    updateDD(); applyFilters();
+  }
+  else if(b.dataset.pdur){
+    var pr2=state.price, T=PTYPES[pr2.type], d=+b.dataset.pdur;
+    if(pr2.dur!==d){ pr2.dur=d; pr2.max=T.max; }
+    updateDD(); applyFilters();
+  }
+  else if(b.id==="preset"){ state.price={type:null,dur:null,max:null}; updateDD(); applyFilters(); }
   else if(b.dataset.no){select(+b.dataset.no)}
   else if(b.dataset.back){state.sel=null;renderSide();refreshPins();if(map)fit();}
 });
+/* 드롭다운 바깥을 누르거나 Esc를 누르면 닫기 (선택한 조건은 유지) */
+document.addEventListener("click",function(e){
+  if(state.open && document.body.contains(e.target) && !e.target.closest(".dd")){ state.open=null; updateDD(); }
+});
+document.addEventListener("keydown",function(e){ if(e.key==="Escape" && state.open){ state.open=null; updateDD(); } });
+document.addEventListener("change",function(e){
+  var c=e.target; if(c.dataset && c.dataset.ck){ state.tags[c.dataset.ck]=c.checked; updateDD(); applyFilters(); }
+  else if(c.id==="prng"){ applyFilters(); }
+});
+document.addEventListener("input",function(e){
+  if(e.target.id==="prng"){ state.price.max=+e.target.value; $("pmaxv").textContent=won(state.price.max)+" 이하"; $("psum").textContent=PTYPES[state.price.type].label+" · "+state.price.dur+PTYPES[state.price.type].unit+" · "+won(state.price.max)+" 이하"; applyFilters(false); }
+});
+/* 상단 메뉴: 공간 탐색 / 공간 비교 */
+function setView(v){
+  state.view=v; state.open=null; updateDD();
+  document.querySelectorAll(".nav button").forEach(function(b){ if(b.dataset.view===v) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+  $("filters").hidden = v!=="explore";
+  document.querySelector(".app").hidden = v!=="explore";
+  $("compare").hidden = v!=="compare";
+  if(v==="explore" && map){ setTimeout(function(){ map.relayout(); },0); }
+}
 $("q").addEventListener("input",function(e){state.q=e.target.value;state.sel=null;renderSide();if(map)refreshPins();});
-buildFilters();renderSide();loadSdk();
+buildFilters();buildDD();renderSide();loadSdk();
 </script>
 </body>
 </html>
