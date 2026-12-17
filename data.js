@@ -410,7 +410,8 @@ var CAFES = [
     dayPrice: 16000,
     lat: null,
     lng: null,
-    photos: []
+    photos: [],
+    plan: {"src":"photos/plan_11_theoreuda.png"}
   },
   {
     no: 12,
