@@ -290,6 +290,27 @@ function showCoords(src){
   msg('<b>현재 지도에 찍힌 좌표</b><br>핀 위치가 맞는지 확인한 뒤, 각 카페 블록의 <code>lat</code>, <code>lng</code> 줄을 아래 값으로 바꾸면 위치가 고정됩니다.<textarea readonly style="width:100%;height:16em;margin-top:10px;font:12px/1.5 monospace">'+esc(lines)+'</textarea><button class="back" id="coordsx" style="margin-top:8px">닫기</button>');
   $("coordsx").onclick=function(){ $("mapmsg").style.display="none"; };
 }
+
+/* 주소창 끝에 ?edit 를 붙여 열면: 카페를 고르고 지도에서 정확한 건물 위치를 눌러 핀을 옮기고, 좌표를 복사할 수 있음 */
+function startEdit(){
+  var box=document.createElement("div");
+  box.style.cssText="position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;background:#fff;border:2px solid #2563eb;border-radius:10px;padding:10px 12px;box-shadow:0 4px 16px rgba(0,0,0,.25);width:min(94vw,420px);font:13px/1.5 sans-serif;color:#111";
+  var opts=DATA.map(function(p){return '<option value="'+p.no+'">'+p.no+'. '+esc(p.name)+'</option>'}).join("");
+  box.innerHTML='<b>핀 위치 편집</b><br>1) 카페 선택 → 2) 지도에서 건물 위치를 클릭<br><select id="edsel" style="width:100%;margin:6px 0;padding:4px">'+opts+'</select><textarea id="edout" readonly style="width:100%;height:9em;font:11px/1.4 monospace"></textarea><button id="edcopy" style="margin-top:6px;padding:6px 10px">좌표 복사</button> <span id="edmsg"></span>';
+  document.body.appendChild(box);
+  var moved={};
+  function render(){
+    $("edout").value=DATA.map(function(p){var ll=pos[p.no]; return "no "+p.no+" "+p.name+(moved[p.no]?" [수정]":"")+"\n  lat: "+(ll?ll.getLat().toFixed(6):"null")+", lng: "+(ll?ll.getLng().toFixed(6):"null")}).join("\n");
+  }
+  render();
+  kakao.maps.event.addListener(map,"click",function(e){
+    var no=+$("edsel").value, ll=e.latLng; pos[no]=ll; moved[no]=true;
+    if(pins[no]) pins[no].setPosition(ll); else { pins[no]=makePin(DATA.filter(function(p){return p.no===no})[0]); pins[no].setMap(map); }
+    spread(); render();
+    var nx=$("edsel"); if(nx.selectedIndex<nx.options.length-1) nx.selectedIndex++;
+  });
+  $("edcopy").onclick=function(){ $("edout").select(); try{document.execCommand("copy"); $("edmsg").textContent="복사됨"}catch(e){} };
+}
 function makePin(p){
   var el=document.createElement("div");
   el.className="pin"+(p.area==="하늘도시"?" sky":"");
@@ -325,7 +346,7 @@ function initMap(){
   kakao.maps.event.addListener(map,"zoom_changed",keepIn);
   var cache=cacheGet(), i=0, src={};
   function next(){
-    if(i>=DATA.length){ cacheSet(cache); spread(); fit(); renderSide(); if(/[?&]coords/.test(location.search)) showCoords(src); return; }
+    if(i>=DATA.length){ cacheSet(cache); spread(); fit(); renderSide(); if(/[?&]coords/.test(location.search)) showCoords(src); if(/[?&]edit/.test(location.search)) startEdit(); return; }
     var p=DATA[i++];
     function got(ll,how){
       if(ll){ pos[p.no]=ll; src[p.no]=how; if(how!=="고정 좌표") cache[p.no]=[ll.getLat(),ll.getLng()]; pins[p.no]=makePin(p); pins[p.no].setMap(map); }
