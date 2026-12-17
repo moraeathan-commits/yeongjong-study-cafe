@@ -283,7 +283,11 @@ var CAFES = [
     dayPrice: 12200,
     lat: null,
     lng: null,
-    photos: [],
+    photos: [
+      {"src":"photos/07_dream_1.jpg","cap":"고정석 칸막이 책상"},
+      {"src":"photos/07_dream_2.jpg","cap":"스터디존 전경"},
+      {"src":"photos/07_dream_3.jpg","cap":"휴게실 자판기와 커피머신"}
+    ],
     plan: {"src":"photos/plan_07_dream.png"}
   },
   {
