@@ -208,7 +208,11 @@ var CAFES = [
     dayPrice: 9000,
     lat: null,
     lng: null,
-    photos: [],
+    photos: [
+      {"src":"photos/05_concentable_1.jpg","cap":"공용 대형 테이블과 사물함"},
+      {"src":"photos/05_concentable_2.jpg","cap":"스탠드가 놓인 라운지 책상"},
+      {"src":"photos/05_concentable_3.jpg","cap":"카페존과 스낵바"}
+    ],
     plan: {"src":"photos/plan_05_consenter.png"}
   },
   {
