@@ -481,7 +481,8 @@ var CAFES = [
     dayPrice: 10000,
     lat: null,
     lng: null,
-    photos: []
+    photos: [],
+    plan: {"src":"photos/plan_13_rodin.png"}
   },
   {
     no: 14,
