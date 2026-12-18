@@ -21,6 +21,10 @@
 // 카카오 개발자 사이트의 [JavaScript 키]
 var KAKAO_KEY = "7a28fb50e4c10860d64efebd6ba45659";
 
+// '의견 보내기' 접수용 Google Apps Script 웹 앱 주소 (…/exec 로 끝남)
+// 설정 방법은 apps-script/Code.gs 맨 위 설명을 보세요. 비워 두면 양식에 '접수 준비 중'이 표시됩니다.
+var FEEDBACK_URL = "";
+
 var CAFES = [
   {
     no: 1,
