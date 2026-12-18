@@ -200,6 +200,39 @@ table.cmp td .n{display:block;font-size:.74rem;color:var(--muted);margin-top:1px
 .yes{color:var(--good);font-weight:700}
 .no{color:var(--muted)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* 의견 보내기 */
+#feedback{flex:1;min-height:0;overflow-y:auto;padding:18px 16px 32px}
+.fbin{max-width:640px;margin:0 auto;display:grid;gap:14px}
+.fbin>*{min-width:0}
+.fbhead h2{margin:0;font-size:1.25rem}
+.fbhead p{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+.fbcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:18px}
+.fbf{border:0;margin:0;padding:0;min-width:0;display:grid;gap:8px}
+.fbf>legend,.fbf>label.fbl{padding:0;font-weight:700;font-size:.95rem;display:flex;align-items:baseline;gap:6px}
+.req{font-size:.74rem;font-weight:500;color:var(--accent)}
+.opt{font-size:.74rem;font-weight:400;color:var(--muted)}
+.fbtypes{display:flex;flex-wrap:wrap;gap:8px}
+.fbtype{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 10px;font-size:.88rem;cursor:pointer;background:var(--surface)}
+.fbtype input{width:16px;height:16px;margin:0;accent-color:var(--accent)}
+.fbtype:has(input:checked){border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+#feedback select,#feedback textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-width:0}
+#feedback textarea{min-height:9em;resize:vertical;line-height:1.55}
+#feedback [aria-invalid=true]{border-color:#D93036}
+.fbhint{margin:0;font-size:.8rem;color:var(--muted)}
+.fberr{margin:0;font-size:.82rem;color:#D93036;font-weight:500}
+.fbcnt{font:500 .78rem var(--font-num);color:var(--muted);text-align:right;margin:-2px 0 0}
+.fbhp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fbfoot{display:grid;gap:10px}
+.fbsubmit{border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:700;padding:11px 16px;font-size:.96rem;width:100%}
+.fbsubmit:disabled{opacity:.6;cursor:progress}
+.fbmsg{margin:0;padding:10px 12px;border-radius:10px;font-size:.9rem}
+.fbmsg.err{background:var(--warn-bg);color:var(--warn)}
+.fbmsg.info{background:var(--bg);color:var(--muted)}
+.fbdone{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 16px;text-align:center;display:grid;gap:8px;justify-items:center}
+.fbdone h3{margin:0;font-size:1.1rem;color:var(--good)}
+.fbdone p{margin:0;color:var(--muted);font-size:.9rem}
+.fbagain{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 14px;font-size:.88rem;margin-top:4px}
+@media (max-width:760px){ .nav button{padding:6px 8px;font-size:.9rem} .fbcard{padding:14px} }
 @media (max-width:760px){ table.cmp{font-size:.84rem}table.cmp th,table.cmp td{padding:7px 6px}.picks{gap:8px}.pick{padding:8px}.cmphead{flex-wrap:wrap} }
 @media (max-width:760px){
   .ddrow{position:relative;width:100%}
@@ -226,7 +259,7 @@ table.cmp td .n{display:block;font-size:.74rem;color:var(--muted);margin-top:1px
 <div class="top">
   <div class="head">
     <h1>영종 스터디카페 지도<span class="sub">운서·하늘도시 14곳 현장 조사</span></h1>
-    <nav class="nav" aria-label="메뉴"><button data-view="explore" aria-current="page">공간 탐색</button><button data-view="compare">공간 비교</button></nav>
+    <nav class="nav" aria-label="메뉴"><button data-view="explore" aria-current="page">공간 탐색</button><button data-view="compare">공간 비교</button><button data-view="feedback">의견 보내기</button></nav>
   </div>
   <div class="rowf main" id="filters">
     <input type="search" id="q" placeholder="이름이나 주소 검색" aria-label="검색">
@@ -243,6 +276,41 @@ table.cmp td .n{display:block;font-size:.74rem;color:var(--muted);margin-top:1px
     <div class="cmphead"><div><h2>공간 비교</h2><p>비교하고 싶은 스터디카페 두 곳을 선택하세요.</p></div><button class="cmpreset" id="cmpreset">초기화</button></div>
     <div class="picks" id="cmppick"></div>
     <div id="cmpres"></div>
+  </div>
+</section>
+<section id="feedback" hidden aria-label="의견 보내기">
+  <div class="fbin">
+    <div class="fbhead"><h2>의견 보내기</h2><p>잘못된 정보나 사이트 이용 중 불편한 점을 알려 주세요. 로그인 없이 익명으로 보내지며, 보낸 의견은 운영자만 볼 수 있어요.</p></div>
+    <form id="fbform" class="fbcard" novalidate>
+      <fieldset class="fbf" id="fbtypef" aria-describedby="fbtypeerr">
+        <legend>의견 유형 <span class="req">필수</span></legend>
+        <div class="fbtypes" id="fbtypes"></div>
+        <p class="fberr" id="fbtypeerr" hidden></p>
+      </fieldset>
+      <div class="fbf">
+        <label class="fbl" for="fbplace">관련 학습 공간 <span class="opt" id="fbplacetag">선택</span></label>
+        <select id="fbplace" aria-describedby="fbplacehint fbplaceerr"></select>
+        <p class="fbhint" id="fbplacehint"></p>
+        <p class="fberr" id="fbplaceerr" hidden></p>
+      </div>
+      <div class="fbf">
+        <label class="fbl" for="fbmsgin">상세 내용 <span class="req">필수</span></label>
+        <textarea id="fbmsgin" aria-describedby="fbmsghint fbmsgerr" maxlength="2000" placeholder="예) 4주 기간권 요금이 130,000원에서 140,000원으로 바뀌었어요."></textarea>
+        <p class="fbcnt" id="fbcnt" aria-hidden="true">0 / 2,000</p>
+        <p class="fbhint" id="fbmsghint">10자 이상 적어 주세요. 이름, 연락처 같은 개인정보는 적지 마세요.</p>
+        <p class="fberr" id="fbmsgerr" hidden></p>
+      </div>
+      <div class="fbhp" aria-hidden="true"><label>웹사이트<input type="text" id="fbhp" tabindex="-1" autocomplete="off"></label></div>
+      <div class="fbfoot">
+        <p class="fbmsg" id="fbstatus" role="status" aria-live="polite" hidden></p>
+        <button type="submit" class="fbsubmit" id="fbsubmit">의견 제출하기</button>
+      </div>
+    </form>
+    <div class="fbdone" id="fbdone" hidden tabindex="-1">
+      <h3>의견이 접수되었어요</h3>
+      <p>보내 주신 내용은 운영자가 확인한 뒤 사이트에 반영할게요. 익명으로 접수되어 따로 답변을 드리지는 못해요.</p>
+      <button type="button" class="fbagain" id="fbagain">다른 의견 보내기</button>
+    </div>
   </div>
 </section>
 <div id="lb" role="dialog" aria-label="사진 크게 보기"><button id="lbx">닫기</button><img id="lbi" alt=""><p id="lbc"></p></div>
@@ -952,10 +1020,127 @@ function setView(v){
   $("filters").hidden = v!=="explore";
   document.querySelector(".app").hidden = v!=="explore";
   $("compare").hidden = v!=="compare";
+  $("feedback").hidden = v!=="feedback";
+  if(v==="feedback") fbOpened();
   if(v==="explore" && map){ setTimeout(function(){ map.relayout(); },0); }
 }
 $("q").addEventListener("input",function(e){state.q=e.target.value;state.sel=null;renderSide();if(map)refreshPins();});
-buildFilters();buildDD();renderCompare();renderSide();loadSdk();
+/* ========== 의견 보내기 ==========
+   data.js의 FEEDBACK_URL(Google Apps Script 웹 앱)로 보내고, 응답이 {ok:true}일 때만 접수 완료로 표시.
+   실패하면 작성 내용을 그대로 두고 다시 시도하도록 안내. */
+var FB_TYPES=["정보 수정 요청","새로운 학습 공간 등록 요청","사이트 이용 오류","기능 개선 제안","기타 의견"];
+var FB_MIN=10, FB_MAX=2000, FB_TIMEOUT=15000;
+var fb={id:null, start:0, busy:false};
+function fbUrl(){ return (typeof FEEDBACK_URL==="string" && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(FEEDBACK_URL)) ? FEEDBACK_URL : ""; }
+function fbNewId(){
+  if(window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return "fb-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);
+}
+function buildFeedback(){
+  $("fbtypes").innerHTML=FB_TYPES.map(function(t,i){
+    return '<label class="fbtype"><input type="radio" name="fbtype" value="'+esc(t)+'">'+esc(t)+'</label>';}).join("");
+  $("fbplace").innerHTML='<option value="">선택 안 함</option>'+
+    DATA.map(function(p){ return '<option value="'+p.no+'">'+p.no+'. '+esc(p.name)+'</option>'; }).join("")+
+    '<option value="etc">목록에 없는 곳 (기타)</option><option value="none">해당 없음</option>';
+  fbSync();
+}
+function fbType(){ var r=document.querySelector('input[name=fbtype]:checked'); return r?r.value:""; }
+function fbPlaceNeeded(){ return fbType()==="정보 수정 요청"; }
+/* 유형에 따라 '관련 학습 공간' 필수 여부와 안내 문구를 바꿈 */
+function fbSync(){
+  var need=fbPlaceNeeded(), t=fbType();
+  $("fbplacetag").textContent=need?"필수":"선택"; $("fbplacetag").className=need?"req":"opt";
+  $("fbplace").options[$("fbplace").options.length-1].disabled=need;
+  if(need && $("fbplace").value==="none") $("fbplace").value="";
+  $("fbplacehint").textContent = need ? "수정이 필요한 스터디카페를 골라 주세요."
+    : t==="새로운 학습 공간 등록 요청" ? "새 공간이라면 '목록에 없는 곳'을 고르고, 상세 내용에 이름과 위치를 적어 주세요."
+    : "특정 스터디카페와 관련된 의견이라면 골라 주세요.";
+  var n=$("fbmsgin").value.trim().length;
+  $("fbcnt").textContent=n.toLocaleString("ko-KR")+" / 2,000";
+}
+function fbErr(id,field,msg){
+  var e=$(id); e.textContent=msg||""; e.hidden=!msg;
+  if(field) field.setAttribute("aria-invalid",msg?"true":"false");
+}
+function fbValidate(){
+  var ok=true, first=null, t=fbType(), pl=$("fbplace").value, n=$("fbmsgin").value.trim().length;
+  fbErr("fbtypeerr",null,t?"":"의견 유형을 선택해 주세요."); if(!t){ ok=false; first=first||document.querySelector('input[name=fbtype]'); }
+  var pbad=fbPlaceNeeded() && (pl===""||pl==="none");
+  fbErr("fbplaceerr",$("fbplace"),pbad?"정보 수정 요청은 관련 학습 공간을 골라야 해요.":""); if(pbad){ ok=false; first=first||$("fbplace"); }
+  var mmsg = n===0?"상세 내용을 적어 주세요.": n<FB_MIN?"상세 내용을 "+FB_MIN+"자 이상 적어 주세요. (지금 "+n+"자)": n>FB_MAX?FB_MAX.toLocaleString("ko-KR")+"자 이하로 줄여 주세요.":"";
+  fbErr("fbmsgerr",$("fbmsgin"),mmsg); if(mmsg){ ok=false; first=first||$("fbmsgin"); }
+  if(first) first.focus();
+  return ok;
+}
+function fbStatus(kind,msg){ var s=$("fbstatus"); s.className="fbmsg "+(kind||""); s.textContent=msg||""; s.hidden=!msg; }
+function fbSetBusy(b){
+  fb.busy=b; var btn=$("fbsubmit");
+  btn.disabled=b; btn.textContent=b?"제출 중…":"의견 제출하기";
+  $("fbform").setAttribute("aria-busy",b?"true":"false");
+}
+var FB_ERRORS={
+  offline:"인터넷 연결이 끊겨 있어요. 연결을 확인한 뒤 다시 제출해 주세요.",
+  network:"의견을 보내지 못했어요. 잠시 후 다시 제출해 주세요.",
+  timeout:"응답이 늦어 접수 여부를 확인하지 못했어요. 잠시 후 다시 제출해 주세요. 같은 의견이 두 번 저장되지는 않아요.",
+  invalid:"입력한 내용을 확인한 뒤 다시 제출해 주세요.",
+  too_fast:"너무 빨리 제출되었어요. 잠시 후 다시 제출해 주세요.",
+  busy:"지금은 의견이 많이 접수되고 있어요. 몇 분 뒤 다시 제출해 주세요.",
+  server:"의견을 저장하지 못했어요. 잠시 후 다시 제출해 주세요.",
+  rejected:"의견을 보내지 못했어요. 새로 고침한 뒤 다시 시도해 주세요.",
+  config:"아직 의견 접수 설정이 끝나지 않았어요. 조금 뒤에 다시 찾아 주세요."
+};
+function fbSubmit(e){
+  e.preventDefault();
+  if(fb.busy) return;                       /* 중복 제출 방지 */
+  fbStatus();
+  if(!fbValidate()) return;
+  var url=fbUrl();
+  if(!url){ fbStatus("err",FB_ERRORS.config); return; }
+  if(navigator.onLine===false){ fbStatus("err",FB_ERRORS.offline); return; }
+  if(!fb.id) fb.id=fbNewId();               /* 같은 내용으로 다시 시도하면 같은 ID → 서버에서 중복 저장 안 함 */
+  var pl=$("fbplace");
+  var data={ id:fb.id, type:fbType(), place:pl.value, placeName:pl.value&&pl.value!=="none"&&pl.value!=="etc"?byNo(+pl.value).name:"",
+    message:$("fbmsgin").value.trim(), website:$("fbhp").value, elapsed:Date.now()-fb.start, page:location.pathname };
+  fbSetBusy(true);
+  var ctl=window.AbortController?new AbortController():null, timer=setTimeout(function(){ if(ctl) ctl.abort(); },FB_TIMEOUT);
+  /* text/plain 으로 보내야 브라우저가 사전 확인(preflight) 없이 보내고, Apps Script 응답(리디렉션 뒤 JSON)을 읽을 수 있음 */
+  fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data),redirect:"follow",signal:ctl?ctl.signal:undefined})
+    .then(function(r){ if(!r.ok) throw {code:"server"}; return r.json().catch(function(){ throw {code:"server"}; }); })
+    .then(function(res){
+      clearTimeout(timer); fbSetBusy(false);
+      if(res && res.ok===true){ fbDone(); return; }
+      var code=(res&&res.error)||"server";
+      if(code==="invalid" && res.field) fbValidate();
+      fbStatus("err",FB_ERRORS[code]||FB_ERRORS.server);
+    })
+    .catch(function(err){
+      clearTimeout(timer); fbSetBusy(false);
+      var code = err && err.name==="AbortError" ? "timeout" : (err && err.code) || "network";
+      fbStatus("err",FB_ERRORS[code]||FB_ERRORS.network);
+    });
+}
+function fbDone(){
+  $("fbform").reset(); fb.id=null; fbSync(); fbStatus();
+  ["fbtypeerr","fbplaceerr","fbmsgerr"].forEach(function(i){ fbErr(i,null,""); });
+  $("fbplace").removeAttribute("aria-invalid"); $("fbmsgin").removeAttribute("aria-invalid");
+  $("fbform").hidden=true; $("fbdone").hidden=false; $("fbdone").focus();
+}
+function fbOpened(){
+  if(!fb.start) fb.start=Date.now();
+  if(!fbUrl()) fbStatus("info",FB_ERRORS.config);
+}
+$("fbform").addEventListener("submit",fbSubmit);
+/* 내용을 고치면 새 의견으로 보고 ID를 새로 만듦. 잘못 입력 표시도 해당 칸을 고치면 지움 */
+$("fbform").addEventListener("input",function(e){
+  fb.id=null; fbSync();
+  if(e.target.name==="fbtype") fbErr("fbtypeerr",null,"");
+  if(e.target.id==="fbplace") fbErr("fbplaceerr",$("fbplace"),"");
+  if(e.target.id==="fbmsgin" && !$("fbmsgerr").hidden && $("fbmsgin").value.trim().length>=FB_MIN) fbErr("fbmsgerr",$("fbmsgin"),"");
+});
+$("fbform").addEventListener("change",function(e){ fb.id=null; fbSync(); if(e.target.name==="fbtype") fbErr("fbtypeerr",null,""); if(e.target.id==="fbplace") fbErr("fbplaceerr",$("fbplace"),""); });
+$("fbagain").addEventListener("click",function(){ $("fbdone").hidden=true; $("fbform").hidden=false; fb.start=Date.now(); fbStatus(); document.querySelector('input[name=fbtype]').focus(); });
+
+buildFilters();buildDD();renderCompare();buildFeedback();renderSide();loadSdk();
 </script>
 </body>
 </html>
